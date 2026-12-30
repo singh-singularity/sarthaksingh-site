@@ -4,7 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sarthak Singh</title>
-<meta name="description" content="Sarthak Singh — strategy consultant, venture builder, squash player.">
+<meta name="description" content="Sarthak Singh — consumer strategy consultant at Strategy& (PwC), AI-native builder, IIT Delhi.">
+<meta property="og:title" content="Sarthak Singh">
+<meta property="og:description" content="Consumer strategy by day. AI-native products, venture cases, and kill decisions by night.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://singh-singularity.github.io/sarthaksingh-site/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -18,6 +22,8 @@
     --court-soft:#DCE6EA;
     --brass:#A9762F;
     --line:#CBD1C7;
+    --live-bg:#DCEEE2;
+    --live-ink:#1E6B3D;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -38,7 +44,7 @@
   a{ color:var(--court); text-decoration:none; }
   a:hover{ text-decoration:underline; }
   a:focus-visible, button:focus-visible{ outline:2px solid var(--court); outline-offset:3px; }
-  .wrap{ max-width:760px; margin:0 auto; padding:0 28px; }
+  .wrap{ max-width:860px; margin:0 auto; padding:0 28px; }
 
   /* Top nav */
   nav.topnav{
@@ -53,10 +59,11 @@
   }
   nav.topnav .nm{
     font-family:'Fraunces', serif; font-size:17px; font-weight:500; color:var(--ink);
+    white-space:nowrap;
   }
-  nav.topnav .links{ display:flex; gap:22px; }
+  nav.topnav .links{ display:flex; gap:20px; flex-wrap:wrap; justify-content:flex-end; }
   nav.topnav .links a{
-    color:var(--ink-soft); font-size:14.5px; font-weight:500;
+    color:var(--ink-soft); font-size:14px; font-weight:500;
   }
   nav.topnav .links a:hover{ color:var(--court); text-decoration:none; }
 
@@ -64,23 +71,37 @@
   .hero{ padding:64px 0 56px; position:relative; }
   .hero-grid{ display:flex; gap:40px; align-items:flex-end; flex-wrap:wrap; }
   .hero-text{ flex:1; min-width:280px; }
-  .hero h1{ font-size:44px; letter-spacing:-0.01em; line-height:1.08; }
+  .hero h1{ font-size:46px; letter-spacing:-0.01em; line-height:1.08; }
   .hero .role{
     margin-top:10px; font-size:17px; color:var(--ink-soft); font-weight:500;
   }
   .hero .role .sep{ color:var(--line); margin:0 8px; }
   .hero p.lede{
-    margin-top:22px; max-width:56ch; font-size:16.5px; color:var(--ink-soft);
+    margin-top:22px; max-width:58ch; font-size:16.5px; color:var(--ink-soft);
   }
+  .hero p.lede strong{ color:var(--ink); font-weight:600; }
   .hero .links{ margin-top:26px; display:flex; gap:18px; flex-wrap:wrap; }
   .hero .links a{
     font-size:14.5px; font-weight:600; color:var(--ink);
     border-bottom:1.5px solid var(--brass); padding-bottom:2px;
   }
   .hero .links a:hover{ text-decoration:none; color:var(--court); border-color:var(--court); }
+  .hero .links a.primary{ color:var(--court); border-color:var(--court); }
 
   .court-graphic{ flex-shrink:0; width:150px; }
-  .court-graphic svg{ width:100%; height:auto; display:block; }
+  .court-graphic svg{ width:100%; height:100%; display:block; }
+
+  /* Stats strip */
+  .stats{
+    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
+    margin-top:34px;
+  }
+  .stat{
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:10px; padding:14px 16px;
+  }
+  .stat .n{ font-family:'Fraunces', serif; font-size:23px; color:var(--court); line-height:1.1; }
+  .stat .l{ font-size:13px; color:var(--ink-soft); margin-top:4px; line-height:1.35; }
 
   /* Sections */
   section{ padding:52px 0; border-top:1px solid var(--line); }
@@ -91,60 +112,110 @@
   }
   section h2{ font-size:27px; margin-bottom:22px; }
   section > .wrap > p.intro{
-    color:var(--ink-soft); max-width:58ch; margin:-8px 0 26px;
+    color:var(--ink-soft); max-width:62ch; margin:-8px 0 26px;
   }
+
+  /* Built-with-AI cards */
+  .build-card{
+    background:var(--paper-raised);
+    border:1px solid var(--line);
+    border-radius:10px;
+    padding:20px 22px;
+    margin-bottom:14px;
+  }
+  .build-card .bc-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .build-card h3{ font-size:19px; font-weight:600; font-family:'IBM Plex Sans',sans-serif; }
+  .build-card p{ margin:8px 0 0; color:var(--ink-soft); font-size:15px; max-width:66ch; }
+  .build-card .tradeoff{
+    margin-top:12px; padding:10px 12px;
+    background:var(--paper);
+    border-left:3px solid var(--brass);
+    font-size:14px; color:var(--ink-soft);
+  }
+  .build-card .tradeoff b{ color:var(--ink); font-weight:600; }
 
   /* Experience rows */
   .xp-row{
-    display:grid; grid-template-columns:140px 1fr; gap:18px;
-    padding:18px 0; border-top:1px solid var(--line);
+    display:grid; grid-template-columns:150px 1fr; gap:18px;
+    padding:24px 0; border-top:1px solid var(--line);
   }
-  .xp-row:first-of-type{ border-top:none; }
+  .xp-row:first-of-type{ border-top:none; padding-top:0; }
   .xp-row .when{ font-size:13.5px; color:var(--ink-soft); padding-top:3px; }
-  .xp-row .role{ font-weight:600; font-size:16px; }
+  .xp-row .role{ font-weight:600; font-size:16.5px; }
   .xp-row .org{ color:var(--court); font-weight:500; }
-  .xp-row .desc{ margin-top:6px; color:var(--ink-soft); font-size:15px; max-width:52ch; }
+  .xp-row .desc{ margin-top:8px; color:var(--ink-soft); font-size:15px; max-width:64ch; }
+  .xp-block{ margin-top:12px; }
+  .xp-block .bt{ font-size:14px; font-weight:600; color:var(--ink); margin-bottom:2px; }
+  .xp-row ul{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:14.5px; max-width:64ch; }
+  .xp-row li{ margin:4px 0; }
+  .xp-row li b{ color:var(--ink); font-weight:600; }
 
   /* Venture cards */
   .venture{
     padding:22px 0; border-top:1px solid var(--line);
   }
-  .venture:first-of-type{ border-top:none; }
+  .venture:first-of-type{ border-top:none; padding-top:0; }
   .venture-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
   .venture-head h3{ font-size:19px; font-weight:600; font-family:'IBM Plex Sans',sans-serif; }
   .status{
     font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:500;
     padding:2px 8px; border-radius:3px;
   }
-  .status.live{ background:#DCEEE2; color:#1E6B3D; }
+  .status.live{ background:var(--live-bg); color:var(--live-ink); }
   .status.case{ background:var(--court-soft); color:var(--court); }
-  .venture p{ margin:8px 0 0; color:var(--ink-soft); font-size:15px; max-width:58ch; }
+  .venture p{ margin:8px 0 0; color:var(--ink-soft); font-size:15px; max-width:62ch; }
   .venture .go{ display:inline-block; margin-top:10px; font-size:14px; font-weight:600; }
+
+  /* Photo gallery */
+  .gallery{
+    columns:2; column-gap:14px; margin-top:26px;
+  }
+  .gallery figure{
+    margin:0 0 14px; break-inside:avoid;
+    background:var(--paper-raised); border:1px solid var(--line); border-radius:10px;
+    overflow:hidden;
+  }
+  .gallery img{ display:block; width:100%; height:auto; }
+  .gallery figcaption{
+    padding:10px 13px; font-size:13.5px; color:var(--ink-soft); line-height:1.4;
+  }
+  .gallery figcaption b{ color:var(--ink); font-weight:600; }
+
+  /* Awards list */
+  .awards{ margin:22px 0 0; padding:0; list-style:none; }
+  .awards li{
+    padding:11px 0; border-top:1px solid var(--line);
+    font-size:14.5px; color:var(--ink-soft);
+  }
+  .awards li:first-child{ border-top:none; }
+  .awards li b{ color:var(--ink); font-weight:600; }
 
   /* Background timeline */
   .bg-item{ padding:16px 0; border-top:1px solid var(--line); }
-  .bg-item:first-of-type{ border-top:none; }
+  .bg-item:first-of-type{ border-top:none; padding-top:0; }
   .bg-item .t1{ font-weight:600; font-size:15.5px; }
-  .bg-item .t2{ color:var(--ink-soft); font-size:14.5px; margin-top:3px; }
+  .bg-item .t2{ color:var(--ink-soft); font-size:14.5px; margin-top:3px; max-width:64ch; }
 
-  .pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:6px; }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
   .pill{
     background:var(--paper-raised); border:1px solid var(--line);
     border-radius:999px; padding:6px 13px; font-size:13.5px; color:var(--ink-soft);
   }
 
   /* Contact */
-  .contact p{ max-width:52ch; color:var(--ink-soft); }
+  .contact p{ max-width:54ch; color:var(--ink-soft); }
   .contact .links{ margin-top:18px; display:flex; gap:22px; flex-wrap:wrap; }
   .contact .links a{ font-weight:600; font-size:15px; }
 
   footer{ padding:30px 0 50px; color:var(--ink-soft); font-size:13px; }
 
-  @media (max-width:640px){
-    .hero h1{ font-size:34px; }
+  @media (max-width:680px){
+    .hero h1{ font-size:36px; }
     .court-graphic{ width:100px; }
-    .xp-row{ grid-template-columns:1fr; gap:4px; }
-    nav.topnav .links{ gap:14px; }
+    .stats{ grid-template-columns:repeat(2, 1fr); }
+    .xp-row{ grid-template-columns:1fr; gap:4px; padding:20px 0; }
+    .gallery{ columns:1; }
+    nav.topnav .links{ gap:12px; }
     nav.topnav .links a{ font-size:13px; }
   }
 
@@ -159,8 +230,10 @@
   <div class="wrap">
     <span class="nm">Sarthak Singh</span>
     <div class="links">
+      <a href="#build">AI</a>
       <a href="#work">Work</a>
       <a href="#ventures">Ventures</a>
+      <a href="#sport">Sport</a>
       <a href="#background">Background</a>
       <a href="#contact">Contact</a>
     </div>
@@ -172,12 +245,14 @@
     <div class="hero-grid">
       <div class="hero-text">
         <h1>Sarthak Singh</h1>
-        <div class="role">Associate Consultant, Strategy&amp; (PwC)<span class="sep">·</span>IIT Delhi</div>
-        <p class="lede">I work in strategy consulting by day — mostly consumer goods and hospitality clients — and spend evenings building small things: a nutrition tracker for my family, a gig-marketplace for household errands, a couple of venture ideas I evaluated hard and mostly killed. I also play a fair amount of squash.</p>
+        <div class="role">Associate Consultant, Strategy&amp; (PwC)<span class="sep">·</span>IIT Delhi<span class="sep">·</span>Mumbai</div>
+        <p class="lede">I work in consumer strategy by day — packaged food, quick-commerce, hospitality — and spend evenings <strong>building AI-native products end to end</strong>. Some are live, some I killed once the evidence didn't hold up. I also play a fair amount of squash.</p>
         <div class="links">
-          <a href="mailto:your.email@example.com">Email</a>
-          <a href="https://linkedin.com/in/your-handle">LinkedIn</a>
-          <a href="https://github.com/your-handle">GitHub</a>
+          <a class="primary" href="#build">See what I've built →</a>
+          <a href="assets/Sarthak_Singh_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+          <a href="mailto:sarthaksingh.iitd@gmail.com">Email</a>
+          <a href="https://www.linkedin.com/in/sarthaksinghsomvanshi">LinkedIn</a>
+          <a href="https://github.com/singh-singularity">GitHub</a>
         </div>
       </div>
       <div class="court-graphic" aria-hidden="true">
@@ -191,12 +266,56 @@
         </svg>
       </div>
     </div>
+
+    <div class="stats" aria-label="Highlights">
+      <div class="stat"><div class="n">$9M</div><div class="l">annual revenue uplift from a general-trade plan (+17% YoY)</div></div>
+      <div class="stat"><div class="n">120k+</div><div class="l">quick-commerce SKUs scraped to track rival pricing</div></div>
+      <div class="stat"><div class="n">2 Gold</div><div class="l">at InterIIT — first ever squash gold for IIT Delhi</div></div>
+      <div class="stat"><div class="n">Sub-2h</div><div class="l">half marathon, alongside national-level squash</div></div>
+    </div>
   </div>
 </header>
 
+<section id="build">
+  <div class="wrap">
+    <div class="kicker">AI-native, with proof</div>
+    <h2>Building with AI</h2>
+    <p class="intro">I learn new models and tools by shipping with them, not by reading about them. Each project below includes the choice I made and the trade-off I accepted.</p>
+
+    <div class="build-card">
+      <div class="bc-head">
+        <h3>Thali Track — photo-to-macros for Indian food</h3>
+        <span class="status live">Live</span>
+      </div>
+      <p>A daily nutrition tracker built for my parents and friends. Pick a typical Indian dish from a list, or snap a photo of the plate. A vision model identifies the dishes; the app then shows calories, protein, carbs, fat and fiber left for the day, with exercise credit and a goal-weight timeline.</p>
+      <div class="tradeoff"><b>Choice:</b> the model never logs food silently. It always asks the user to confirm and adjust quantity before saving. <b>Trade-off:</b> one extra tap per meal, in exchange for trust — a wrong calorie count the user did not approve is worse than a missing one.</div>
+      <div class="tradeoff"><b>Choice:</b> local-first, with no backend or account. Data stays in the browser; a PIN keeps family members out of each other's logs; each user brings their own API key. <b>Trade-off:</b> no cross-device sync, but zero server cost and no personal health data stored by me.</div>
+      <a class="go" href="./projects/health-tracker/">Open the tracker →</a>
+    </div>
+
+    <div class="build-card">
+      <div class="bc-head">
+        <h3>Shelfproof — quick-commerce retail-media audit</h3>
+        <span class="status case">Case study</span>
+      </div>
+      <p>Chosen from a structured gap analysis. A weekly audit of quick-commerce retail media for Indian consumer brands, built through to a working audit module, a landing page, and a first-customer outreach package.</p>
+      <div class="tradeoff"><b>Choice:</b> I killed it. <b>Why:</b> the market read as too saturated to defend long-term once I looked at who pays and how easily the audit could be copied. Owning the kill early saved months.</div>
+    </div>
+
+    <div class="build-card">
+      <div class="bc-head">
+        <h3>Kasauti — reference materials for food-testing labs</h3>
+        <span class="status case">Case study</span>
+      </div>
+      <p>An exploration into matrix-matched quality-control samples for Indian food-testing labs, with a path to NABL/ISO 17034 accreditation. I built the business case, a lab target list, and a working ISO Guide 35 uncertainty-budget calculator.</p>
+      <div class="tradeoff"><b>Choice:</b> set it aside to focus my search inside health and wellness. <b>Why:</b> the sales cycle and accreditation path were long, and my edge was closer to consumer products.</div>
+    </div>
+  </div>
+</section>
+
 <section id="work">
   <div class="wrap">
-    <div class="kicker">Currently, and before</div>
+    <div class="kicker">Client work, investing, research</div>
     <h2>Work</h2>
 
     <div class="xp-row">
@@ -204,31 +323,76 @@
       <div>
         <div class="role">Associate Consultant</div>
         <div class="org">Strategy&amp; (PwC)</div>
-        <div class="desc">Client work spanning consumer goods — packaged-food go-to-market, supply chain, quick-commerce — and hospitality.</div>
+
+        <div class="xp-block">
+          <div class="bt">Packaged-food manufacturer · $170M topline</div>
+          <ul>
+            <li><b>General trade:</b> steered go-to-market execution for a <b>$9M annual revenue uplift (+17% YoY)</b> through market prioritisation and incentives.</li>
+            <li><b>Alternate channels:</b> unlocked <b>$3.5M annual growth (+28% YoY)</b> by aligning new product development, SKU additions and regional roadmaps.</li>
+            <li><b>Supply chain:</b> led the S&amp;OP forum and SKU rationalisation, lifting forecast accuracy by 15% and saving <b>$1.2M</b> through a 12% fill-rate lift.</li>
+            <li><b>Quick-commerce:</b> built a web scraper for 120k+ SKUs to track competitor pricing; contributed to <b>$40K revenue</b> and a 9% ROAS uplift in one month.</li>
+            <li><b>Sales governance &amp; analytics:</b> raised salesman productivity by 30% with automated KPI tracking (geo-tagging, active calls, beat planning); automated MIS reporting across sales and supply chain.</li>
+          </ul>
+        </div>
+
+        <div class="xp-block">
+          <div class="bt">Hotel and restaurant chain · $100M valuation</div>
+          <ul>
+            <li><b>Rental revenue:</b> built a corporate and events engine for a 10% lift in average occupancy, with a path to steady 15% yearly growth.</li>
+            <li><b>Food &amp; beverage:</b> identified day-parting, combos and targeted upselling programs for a 12% annual lift in sales value.</li>
+            <li><b>Growth plan:</b> built a 10-to-100 outlet expansion roadmap to <b>$12M ARR</b>, with target geographies and an operating model.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
     <div class="xp-row">
-      <div class="when">Prior</div>
+      <div class="when">Mar — Jun 2025</div>
       <div>
-        <div class="role">Founder's Office &amp; Investments</div>
-        <div class="org">BlueGreen Ventures</div>
+        <div class="role">Founder's Office Intern, Venture Associate — Investments</div>
+        <div class="org">BlueGreen Ventures, New Delhi</div>
+        <ul style="margin-top:8px;">
+          <li>Piloted a state venture investment tender seeking <b>$2.5M</b> capital allocation, with government liaison and regulatory submissions.</li>
+          <li>Helped secure <b>$4.5M</b> in funds by crafting pitch decks for sustainability deals.</li>
+          <li>Built a climate-tech investment framework on impact, scalability and profitability.</li>
+        </ul>
       </div>
     </div>
 
     <div class="xp-row">
-      <div class="when">Prior</div>
+      <div class="when">May — Jul 2024</div>
       <div>
-        <div class="role">Summer Consultant</div>
-        <div class="org">Nomura Research Institute</div>
+        <div class="role">Summer Consultant, Strategic Design</div>
+        <div class="org">Nomura Research Institute, Gurgaon</div>
+        <ul style="margin-top:8px;">
+          <li><b>Urban planning:</b> led a market expansion study for a Japanese firm's <b>$100M</b> electronics infra project.</li>
+          <li><b>Semiconductors:</b> assessed India's chip manufacturing potential across 22 firms, informing <b>$150M</b> foreign institutional investment.</li>
+          <li><b>Carbon compliance:</b> quantified a 25% profitability risk to exporters from the EU carbon border tax (CBAM), driving adoption of a carbon tracker.</li>
+        </ul>
       </div>
     </div>
 
     <div class="xp-row">
-      <div class="when">Earlier</div>
+      <div class="when">Jun — Jul 2023</div>
       <div>
-        <div class="role">Early experience</div>
-        <div class="org">Impactverse, CredFlow</div>
+        <div class="role">Founder's Office Intern</div>
+        <div class="org">Impactverse, New Delhi</div>
+        <ul style="margin-top:8px;">
+          <li>Helped raise <b>$500K</b> from CSRs to design India's first Impact Bond for rural enterprises, with 40+ active rural investors.</li>
+          <li>Wrote a white paper on outcome measurement and outcome pricing.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="xp-row">
+      <div class="when">Jun — Jul 2022</div>
+      <div>
+        <div class="role">Founder's Office Intern, Operations &amp; Strategy</div>
+        <div class="org">CredFlow, New Delhi</div>
+        <ul style="margin-top:8px;">
+          <li>Generated 130+ B2B leads at 30% lower cost per lead than Meta campaigns; launched targeted SMS campaigns and co-created a scouting tool.</li>
+          <li>Conceptualised a webinar series at $1.5k per session and cut 100+ support tickets by 40 days with no added spend.</li>
+        </ul>
       </div>
     </div>
   </div>
@@ -254,8 +418,7 @@
         <h3>Saathi</h3>
         <span class="status live">Live</span>
       </div>
-      <p>A gig marketplace for physical, in-person errands — from grocery runs to hospital admission and discharge paperwork. Built around three worker tiers (companion, coordinator, specialist), with the hospital-support line beachheaded on NRI children managing eldercare for parents back home. Eight everyday services are bookable in Pune today.</p>
-      <a class="go" href="https://your-saathi-url-here">Visit Saathi →</a>
+      <p>A gig marketplace for physical, in-person errands — from grocery runs to hospital admission and discharge paperwork. Built around three worker tiers (companion, coordinator, specialist), with the hospital-support line built as the beachhead for NRI children managing eldercare for parents back home. Eight everyday services are bookable in Pune today.</p>
     </div>
 
     <div class="venture">
@@ -276,14 +439,66 @@
   </div>
 </section>
 
+<section id="sport">
+  <div class="wrap">
+    <div class="kicker">Squash, running, and leading a team</div>
+    <h2>Sport &amp; leadership</h2>
+    <p class="intro">I captained IIT Delhi's squash team to the institute's first InterIIT gold. I also ran a sub-2-hour half marathon and served as Sports Secretary of Karakoram House. The same habits — turning up daily, keeping a team together, handling a loss — carry into how I work.</p>
+
+    <div class="gallery">
+      <figure>
+        <img src="assets/photos/squash-trophy.jpg" alt="Sarthak lifting the InterIIT squash winner trophy in the squash court" loading="lazy">
+        <figcaption><b>InterIIT squash champion.</b> IIT Delhi's first InterIIT gold in squash.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/squash-team.jpg" alt="IIT Delhi squash team with trophies and medals" loading="lazy">
+        <figcaption><b>The squad.</b> IIT Delhi squash team with InterIIT trophies and medals.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/interiit-2023.jpg" alt="IIT Delhi team on the podium holding a trophy at InterIIT Sports Meet 2023" loading="lazy">
+        <figcaption><b>InterIIT Sports Meet 2023.</b> On the podium at IIT Gandhinagar.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/racketlon.jpg" alt="Sarthak with a partner holding medals and certificates at the Racketlon World Tour Finals in Mumbai" loading="lazy">
+        <figcaption><b>Racketlon World Tour Finals, Mumbai.</b> Medal and certificate with my partner.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/half-marathon.jpg" alt="Group of runners with medals after a 21 km run in Delhi" loading="lazy">
+        <figcaption><b>My City My Run, 21 km.</b> Finished under two hours.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/night-run.jpg" alt="Sarthak running at night with a friend" loading="lazy">
+        <figcaption><b>Night runs.</b> Half marathon training with a friend.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/karakoram-trophies.jpg" alt="Sarthak standing behind a row of trophies outside Karakoram House at IIT Delhi" loading="lazy">
+        <figcaption><b>Karakoram House, IIT Delhi.</b> Pride of Karakoram award and house trophies, 2024–25.</figcaption>
+      </figure>
+      <figure>
+        <img src="assets/photos/convocation.jpg" alt="Sarthak in graduation robes with his parents at IIT Delhi convocation" loading="lazy">
+        <figcaption><b>Convocation, IIT Delhi, 2025.</b> B.Tech + M.Tech, with my parents.</figcaption>
+      </figure>
+    </div>
+
+    <ul class="awards">
+      <li><b>Institute's Best Sportsperson Scholarship</b> — sole recipient among 2,000 applicants; undefeated in three InterIIT sports tournaments (2023–24)</li>
+      <li><b>Best Team of the Year</b> — institute squash team (2023–24)</li>
+      <li><b>Institute Squash Captain</b> — raised the annual squash fund by 200% YoY from alumni</li>
+      <li><b>Sports Secretary, Karakoram House</b> — led a three-tier team to 18+ gold medals; doubled the hostel sports budget</li>
+      <li><b>InterIIT and Sportech</b> — 2 gold, 1 silver across squash; national-level player in 6+ tournaments</li>
+      <li><b>Other sport</b> — gold in running, silver in badminton, bronze in aquatics at institute events</li>
+    </ul>
+  </div>
+</section>
+
 <section id="background">
   <div class="wrap">
-    <div class="kicker">Education, research, and squash</div>
+    <div class="kicker">Education, research, and awards</div>
     <h2>Background</h2>
 
     <div class="bg-item">
       <div class="t1">B.Tech &amp; M.Tech, Chemical Engineering — IIT Delhi</div>
-      <div class="t2">2025 · GPA 8.54</div>
+      <div class="t2">2025 · GPA 8.54 · Department Rank 4</div>
     </div>
 
     <div class="bg-item">
@@ -292,12 +507,27 @@
     </div>
 
     <div class="bg-item">
-      <div class="t1">AIR 113, NDA exam · Indian Naval Scholarship</div>
+      <div class="t1">National Defence Academy — AIR 113</div>
+      <div class="t2">Among 600,000 candidates · Indian Naval Scholarship awarded three times</div>
     </div>
 
     <div class="bg-item">
-      <div class="t1">Institute squash captain, IIT Delhi</div>
-      <div class="t2">National-level player · InterIIT squash gold</div>
+      <div class="t1">Scholarships and awards</div>
+      <div class="t2">MHRD scholarship (twice) · Outstanding contribution to the Chemical Engineering department · Pride of Karakoram, sole recipient (2024–25)</div>
+    </div>
+
+    <div class="bg-item">
+      <div class="t1">Beyond the lab</div>
+      <div class="t2">Mentored 1,250+ freshers · Top 5 finalist, Sustainable Industrial Design Challenge (400+ participants, IIT Bombay) · Volunteer teacher in rural Madhya Pradesh</div>
+    </div>
+
+    <div class="pill-row" aria-label="Areas of focus">
+      <span class="pill">Consumer &amp; retail strategy</span>
+      <span class="pill">Quick-commerce</span>
+      <span class="pill">Packaged food</span>
+      <span class="pill">Health &amp; wellness</span>
+      <span class="pill">AI-native product building</span>
+      <span class="pill">0→1 ventures</span>
     </div>
   </div>
 </section>
@@ -306,11 +536,12 @@
   <div class="wrap contact">
     <div class="kicker">Get in touch</div>
     <h2>Contact</h2>
-    <p>Happy to talk strategy, ventures, health &amp; wellness, or a game of squash if you're ever in Mumbai.</p>
+    <p>Happy to talk consumer strategy, AI-native products, ventures, health &amp; wellness, or a game of squash.</p>
     <div class="links">
-      <a href="mailto:your.email@example.com">your.email@example.com</a>
-      <a href="https://linkedin.com/in/your-handle">LinkedIn</a>
-      <a href="https://github.com/your-handle">GitHub</a>
+      <a href="mailto:sarthaksingh.iitd@gmail.com">sarthaksingh.iitd@gmail.com</a>
+      <a href="https://www.linkedin.com/in/sarthaksinghsomvanshi">LinkedIn</a>
+      <a href="https://github.com/singh-singularity">GitHub</a>
+      <a href="assets/Sarthak_Singh_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
     </div>
   </div>
 </section>
