@@ -9,6 +9,8 @@
 <meta property="og:description" content="Consumer strategy by day. AI-native products, venture cases, and kill decisions by night.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://singh-singularity.github.io/sarthaksingh-site/">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231F5C82'/%3E%3Ccircle cx='16' cy='16' r='6' fill='none' stroke='%23EEF1EC' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='1.8' fill='%23A9762F'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
@@ -24,9 +26,25 @@
     --line:#CBD1C7;
     --live-bg:#DCEEE2;
     --live-ink:#1E6B3D;
+    --shadow:0 1px 0 rgba(27,35,48,.04), 0 10px 30px -18px rgba(27,35,48,.25);
+    --grid-line:rgba(31,92,130,.08);
+  }
+  html[data-theme="dark"]{
+    --ink:#E9EDF1;
+    --ink-soft:#A4AEBE;
+    --paper:#0D131A;
+    --paper-raised:#141D27;
+    --court:#77B8E0;
+    --court-soft:#17293A;
+    --brass:#D8A557;
+    --line:#27323F;
+    --live-bg:#123020;
+    --live-ink:#7ED8A1;
+    --shadow:0 1px 0 rgba(0,0,0,.2), 0 14px 34px -18px rgba(0,0,0,.7);
+    --grid-line:rgba(119,184,224,.07);
   }
   *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
+  html{scroll-behavior:smooth; scroll-padding-top:84px;}
   body{
     margin:0;
     background:var(--paper);
@@ -34,201 +52,360 @@
     font-family:'IBM Plex Sans', -apple-system, sans-serif;
     line-height:1.6;
     -webkit-font-smoothing:antialiased;
+    transition:background .3s ease, color .3s ease;
+    background-image:
+      radial-gradient(900px 400px at 85% -5%, var(--court-soft), transparent 70%),
+      linear-gradient(var(--grid-line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+    background-size:auto, 56px 56px, 56px 56px;
+    background-attachment:scroll, fixed, fixed;
   }
-  h1,h2,h3{
-    font-family:'Fraunces', Georgia, serif;
-    font-weight:500;
-    color:var(--ink);
-    margin:0;
-  }
+  h1,h2,h3{ font-family:'Fraunces', Georgia, serif; font-weight:500; color:var(--ink); margin:0; }
   a{ color:var(--court); text-decoration:none; }
   a:hover{ text-decoration:underline; }
-  a:focus-visible, button:focus-visible{ outline:2px solid var(--court); outline-offset:3px; }
-  .wrap{ max-width:860px; margin:0 auto; padding:0 28px; }
+  a:focus-visible, button:focus-visible{ outline:2px solid var(--court); outline-offset:3px; border-radius:4px; }
+  svg{ display:block; }
+  .wrap{ max-width:960px; margin:0 auto; padding:0 28px; }
+
+  /* Scroll progress */
+  #progress{
+    position:fixed; top:0; left:0; height:3px; width:0;
+    background:linear-gradient(90deg, var(--court), var(--brass));
+    z-index:50; transition:width .08s linear;
+  }
 
   /* Top nav */
   nav.topnav{
-    position:sticky; top:0; z-index:10;
-    background:rgba(238,241,236,0.92);
-    backdrop-filter:blur(6px);
+    position:sticky; top:0; z-index:20;
+    background:color-mix(in srgb, var(--paper) 86%, transparent);
+    backdrop-filter:blur(10px);
     border-bottom:1px solid var(--line);
   }
   nav.topnav .wrap{
-    display:flex; align-items:center; justify-content:space-between;
-    padding-top:14px; padding-bottom:14px;
+    display:flex; align-items:center; justify-content:space-between; gap:12px;
+    padding-top:12px; padding-bottom:12px;
   }
-  nav.topnav .nm{
+  nav.topnav .brand{
+    display:flex; align-items:center; gap:9px;
     font-family:'Fraunces', serif; font-size:17px; font-weight:500; color:var(--ink);
-    white-space:nowrap;
+    white-space:nowrap; text-decoration:none;
   }
-  nav.topnav .links{ display:flex; gap:20px; flex-wrap:wrap; justify-content:flex-end; }
+  nav.topnav .brand svg{ width:24px; height:24px; }
+  nav.topnav .links{ display:flex; align-items:center; gap:18px; flex-wrap:wrap; justify-content:flex-end; }
   nav.topnav .links a{
     color:var(--ink-soft); font-size:14px; font-weight:500;
+    padding-bottom:2px; border-bottom:2px solid transparent;
+    transition:color .2s, border-color .2s;
   }
   nav.topnav .links a:hover{ color:var(--court); text-decoration:none; }
+  nav.topnav .links a.active{ color:var(--ink); border-color:var(--brass); }
+  .theme-btn{
+    display:inline-flex; align-items:center; justify-content:center;
+    width:32px; height:32px; border-radius:8px;
+    border:1px solid var(--line); background:var(--paper-raised); color:var(--ink-soft);
+    cursor:pointer; padding:0;
+  }
+  .theme-btn:hover{ color:var(--court); border-color:var(--court); }
+  .theme-btn svg{ width:16px; height:16px; }
+  .theme-btn .moon{ display:none; }
+  html[data-theme="dark"] .theme-btn .moon{ display:block; }
+  html[data-theme="dark"] .theme-btn .sun{ display:none; }
 
   /* Hero */
-  .hero{ padding:64px 0 56px; position:relative; }
-  .hero-grid{ display:flex; gap:40px; align-items:flex-end; flex-wrap:wrap; }
+  .hero{ padding:60px 0 54px; position:relative; overflow:hidden; }
+  .hero-grid{ display:flex; gap:40px; align-items:center; flex-wrap:wrap; }
   .hero-text{ flex:1; min-width:280px; }
-  .hero h1{ font-size:46px; letter-spacing:-0.01em; line-height:1.08; }
-  .hero .role{
-    margin-top:10px; font-size:17px; color:var(--ink-soft); font-weight:500;
+  .hero h1{ font-size:50px; letter-spacing:-0.015em; line-height:1.05; }
+  .hero h1 .accent{
+    background:linear-gradient(120deg, var(--court), var(--brass));
+    -webkit-background-clip:text; background-clip:text; color:transparent;
   }
-  .hero .role .sep{ color:var(--line); margin:0 8px; }
-  .hero p.lede{
-    margin-top:22px; max-width:58ch; font-size:16.5px; color:var(--ink-soft);
-  }
+  .hero .role{ margin-top:12px; font-size:17px; color:var(--ink-soft); font-weight:500; }
+  .hero .role .sep{ color:var(--brass); margin:0 8px; }
+  .hero p.lede{ margin-top:20px; max-width:58ch; font-size:16.5px; color:var(--ink-soft); }
   .hero p.lede strong{ color:var(--ink); font-weight:600; }
-  .hero .links{ margin-top:26px; display:flex; gap:18px; flex-wrap:wrap; }
+  .hero .links{ margin-top:24px; display:flex; gap:18px; flex-wrap:wrap; align-items:center; }
   .hero .links a{
     font-size:14.5px; font-weight:600; color:var(--ink);
     border-bottom:1.5px solid var(--brass); padding-bottom:2px;
   }
   .hero .links a:hover{ text-decoration:none; color:var(--court); border-color:var(--court); }
-  .hero .links a.primary{ color:var(--court); border-color:var(--court); }
+  .hero .links a.primary{
+    color:var(--paper); border:none; background:var(--court);
+    padding:9px 16px; border-radius:8px; box-shadow:var(--shadow);
+    display:inline-flex; align-items:center; gap:6px;
+  }
+  html[data-theme="dark"] .hero .links a.primary{ color:#08111A; }
+  .hero .links a.primary:hover{ filter:brightness(1.06); color:var(--paper); }
+  html[data-theme="dark"] .hero .links a.primary:hover{ color:#08111A; }
 
-  .court-graphic{ flex-shrink:0; width:150px; }
-  .court-graphic svg{ width:100%; height:100%; display:block; }
+  .hero-art{ flex-shrink:0; width:230px; }
+  .hero-art svg{ width:100%; height:auto; }
+  .hero-art .ball{ animation:ball 5s ease-in-out infinite; transform-origin:center; }
+  @keyframes ball{
+    0%,100%{ transform:translate(0,0); }
+    50%{ transform:translate(18px,26px); }
+  }
 
   /* Stats strip */
-  .stats{
-    display:grid; grid-template-columns:repeat(4, 1fr); gap:14px;
-    margin-top:34px;
-  }
+  .stats{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; margin-top:34px; }
   .stat{
     background:var(--paper-raised); border:1px solid var(--line);
-    border-radius:10px; padding:14px 16px;
+    border-radius:12px; padding:15px 16px; box-shadow:var(--shadow);
+    transition:transform .2s, border-color .2s;
   }
-  .stat .n{ font-family:'Fraunces', serif; font-size:23px; color:var(--court); line-height:1.1; }
-  .stat .l{ font-size:13px; color:var(--ink-soft); margin-top:4px; line-height:1.35; }
+  .stat:hover{ transform:translateY(-3px); border-color:var(--court); }
+  .stat .n{ font-family:'Fraunces', serif; font-size:25px; color:var(--court); line-height:1.1; }
+  .stat .l{ font-size:13px; color:var(--ink-soft); margin-top:5px; line-height:1.35; }
 
   /* Sections */
-  section{ padding:52px 0; border-top:1px solid var(--line); }
+  section{ padding:54px 0; border-top:1px solid var(--line); }
   section .kicker{
-    font-family:'IBM Plex Mono', monospace;
-    font-size:12.5px; color:var(--brass); font-weight:500;
-    margin-bottom:6px;
+    font-family:'IBM Plex Mono', monospace; font-size:12.5px; color:var(--brass);
+    font-weight:500; margin-bottom:6px; display:flex; align-items:center; gap:8px;
   }
-  section h2{ font-size:27px; margin-bottom:22px; }
-  section > .wrap > p.intro{
-    color:var(--ink-soft); max-width:62ch; margin:-8px 0 26px;
+  section .kicker::before{
+    content:""; width:14px; height:14px; flex-shrink:0;
+    background:
+      linear-gradient(var(--brass), var(--brass)) center/14px 1.5px no-repeat,
+      linear-gradient(var(--brass), var(--brass)) center/1.5px 14px no-repeat;
+    border:1px solid var(--brass); border-radius:3px; opacity:.8;
   }
+  section h2{ font-size:29px; margin-bottom:8px; letter-spacing:-0.01em; }
+  section > .wrap > p.intro{ color:var(--ink-soft); max-width:64ch; margin:8px 0 26px; }
 
-  /* Built-with-AI cards */
+  /* Reveal on scroll */
+  .reveal{ opacity:0; transform:translateY(16px); transition:opacity .6s ease, transform .6s ease; }
+  .reveal.in{ opacity:1; transform:none; }
+
+  /* Build cards */
+  .cards{ display:grid; gap:14px; }
   .build-card{
-    background:var(--paper-raised);
-    border:1px solid var(--line);
-    border-radius:10px;
-    padding:20px 22px;
-    margin-bottom:14px;
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:14px; padding:20px 22px; box-shadow:var(--shadow);
+    display:grid; grid-template-columns:1fr; gap:4px;
   }
-  .build-card .bc-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
+  .build-card .bc-top{ display:flex; gap:16px; align-items:flex-start; }
+  .build-card .bc-icon{
+    flex-shrink:0; width:54px; height:54px; border-radius:12px;
+    background:var(--court-soft); display:grid; place-items:center;
+    border:1px solid var(--line);
+  }
+  .build-card .bc-icon svg{ width:34px; height:34px; }
+  .build-card .bc-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
   .build-card h3{ font-size:19px; font-weight:600; font-family:'IBM Plex Sans',sans-serif; }
-  .build-card p{ margin:8px 0 0; color:var(--ink-soft); font-size:15px; max-width:66ch; }
+  .build-card p{ margin:6px 0 0; color:var(--ink-soft); font-size:15px; max-width:70ch; }
   .build-card .tradeoff{
-    margin-top:12px; padding:10px 12px;
-    background:var(--paper);
-    border-left:3px solid var(--brass);
-    font-size:14px; color:var(--ink-soft);
+    margin-top:10px; padding:10px 12px; background:var(--paper);
+    border-left:3px solid var(--brass); font-size:14px; color:var(--ink-soft);
+    border-radius:0 8px 8px 0;
   }
   .build-card .tradeoff b{ color:var(--ink); font-weight:600; }
+  .build-card .go{ display:inline-block; margin-top:12px; font-size:14px; font-weight:600; }
 
-  /* Experience rows */
-  .xp-row{
-    display:grid; grid-template-columns:150px 1fr; gap:18px;
-    padding:24px 0; border-top:1px solid var(--line);
-  }
-  .xp-row:first-of-type{ border-top:none; padding-top:0; }
-  .xp-row .when{ font-size:13.5px; color:var(--ink-soft); padding-top:3px; }
-  .xp-row .role{ font-weight:600; font-size:16.5px; }
-  .xp-row .org{ color:var(--court); font-weight:500; }
-  .xp-row .desc{ margin-top:8px; color:var(--ink-soft); font-size:15px; max-width:64ch; }
-  .xp-block{ margin-top:12px; }
-  .xp-block .bt{ font-size:14px; font-weight:600; color:var(--ink); margin-bottom:2px; }
-  .xp-row ul{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:14.5px; max-width:64ch; }
-  .xp-row li{ margin:4px 0; }
-  .xp-row li b{ color:var(--ink); font-weight:600; }
-
-  /* Venture cards */
-  .venture{
-    padding:22px 0; border-top:1px solid var(--line);
-  }
-  .venture:first-of-type{ border-top:none; padding-top:0; }
-  .venture-head{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; }
-  .venture-head h3{ font-size:19px; font-weight:600; font-family:'IBM Plex Sans',sans-serif; }
   .status{
     font-family:'IBM Plex Mono', monospace; font-size:11.5px; font-weight:500;
-    padding:2px 8px; border-radius:3px;
+    padding:2px 8px; border-radius:4px;
   }
   .status.live{ background:var(--live-bg); color:var(--live-ink); }
   .status.case{ background:var(--court-soft); color:var(--court); }
-  .venture p{ margin:8px 0 0; color:var(--ink-soft); font-size:15px; max-width:62ch; }
-  .venture .go{ display:inline-block; margin-top:10px; font-size:14px; font-weight:600; }
 
-  /* Photo gallery */
-  .gallery{
-    columns:2; column-gap:14px; margin-top:26px;
+  /* Impact chart */
+  .chart-panel{
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:14px; padding:20px 22px; margin-bottom:26px; box-shadow:var(--shadow);
   }
+  .chart-panel .ct{ display:flex; justify-content:space-between; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .chart-panel .ct b{ font-size:15px; font-weight:600; }
+  .chart-panel .ct span{ font-size:12.5px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; }
+  .chart-panel svg{ width:100%; height:auto; }
+  .chart-panel .bar{ transform-origin:left center; transform:scaleX(0); transition:transform .9s cubic-bezier(.2,.7,.2,1); }
+  .chart-panel.in .bar{ transform:scaleX(1); }
+
+  /* Work tabs */
+  .tabs{ display:flex; gap:8px; flex-wrap:wrap; margin-bottom:18px; }
+  .tab{
+    font-family:'IBM Plex Sans',sans-serif; font-size:13.5px; font-weight:500;
+    background:var(--paper-raised); color:var(--ink-soft);
+    border:1px solid var(--line); border-radius:999px; padding:7px 14px;
+    cursor:pointer; transition:all .2s;
+  }
+  .tab:hover{ color:var(--court); border-color:var(--court); }
+  .tab[aria-selected="true"], .tab[aria-pressed="true"]{ background:var(--court); color:var(--paper); border-color:var(--court); }
+  html[data-theme="dark"] .tab[aria-selected="true"], html[data-theme="dark"] .tab[aria-pressed="true"]{ color:#08111A; }
+  .panel{ display:none; }
+  .panel.active{ display:block; animation:fade .35s ease; }
+  @keyframes fade{ from{opacity:0; transform:translateY(6px);} to{opacity:1; transform:none;} }
+  .xp-card{
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:14px; padding:22px; box-shadow:var(--shadow);
+  }
+  .xp-card .xp-top{ display:flex; gap:14px; align-items:center; flex-wrap:wrap; }
+  .xp-logo{
+    width:44px; height:44px; border-radius:10px; flex-shrink:0;
+    background:var(--court-soft); border:1px solid var(--line);
+    display:grid; place-items:center; font-family:'Fraunces',serif; font-size:18px; color:var(--court);
+  }
+  .xp-card .role{ font-weight:600; font-size:17px; }
+  .xp-card .org{ color:var(--court); font-weight:500; font-size:14.5px; }
+  .xp-card .when{ margin-left:auto; font-size:13px; color:var(--ink-soft); font-family:'IBM Plex Mono',monospace; }
+  .xp-block{ margin-top:16px; padding-top:14px; border-top:1px dashed var(--line); }
+  .xp-block .bt{ font-size:14px; font-weight:600; color:var(--ink); margin-bottom:4px; }
+  .xp-card ul{ margin:0; padding-left:18px; color:var(--ink-soft); font-size:14.5px; max-width:68ch; }
+  .xp-card li{ margin:5px 0; }
+  .xp-card li b{ color:var(--ink); font-weight:600; }
+
+  /* Ventures grid */
+  .vgrid{ display:grid; grid-template-columns:repeat(2, 1fr); gap:14px; }
+  .venture{
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:14px; overflow:hidden; box-shadow:var(--shadow);
+    display:flex; flex-direction:column;
+    transition:transform .22s ease, border-color .22s ease;
+  }
+  .venture:hover{ transform:translateY(-4px); border-color:var(--court); }
+  .venture .art{ height:118px; background:var(--court-soft); border-bottom:1px solid var(--line); }
+  .venture .art svg{ width:100%; height:100%; }
+  .venture .body{ padding:16px 18px 18px; display:flex; flex-direction:column; flex:1; }
+  .venture-head{ display:flex; align-items:baseline; gap:10px; flex-wrap:wrap; }
+  .venture-head h3{ font-size:19px; font-weight:600; font-family:'IBM Plex Sans',sans-serif; }
+  .venture p{ margin:8px 0 0; color:var(--ink-soft); font-size:14.5px; }
+  .venture .go{ display:inline-block; margin-top:auto; padding-top:12px; font-size:14px; font-weight:600; }
+
+  /* Gallery */
+  .filters{ display:flex; gap:8px; flex-wrap:wrap; margin:0 0 16px; }
+  .gallery{ display:grid; grid-template-columns:repeat(4, 1fr); gap:12px; }
   .gallery figure{
-    margin:0 0 14px; break-inside:avoid;
-    background:var(--paper-raised); border:1px solid var(--line); border-radius:10px;
-    overflow:hidden;
+    margin:0; position:relative; overflow:hidden;
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:12px; cursor:zoom-in;
+    box-shadow:var(--shadow);
   }
-  .gallery img{ display:block; width:100%; height:auto; }
+  .gallery figure.hide{ display:none; }
+  .gallery figure img{
+    display:block; width:100%; height:200px; object-fit:cover;
+    transition:transform .45s ease, filter .3s ease;
+  }
+  .gallery figure:hover img{ transform:scale(1.06); }
   .gallery figcaption{
-    padding:10px 13px; font-size:13.5px; color:var(--ink-soft); line-height:1.4;
+    padding:9px 12px; font-size:12.5px; color:var(--ink-soft); line-height:1.4;
   }
-  .gallery figcaption b{ color:var(--ink); font-weight:600; }
+  .gallery figcaption b{ color:var(--ink); font-weight:600; display:block; }
+  .gallery .zoom{
+    position:absolute; top:10px; right:10px; width:28px; height:28px;
+    border-radius:8px; background:rgba(13,19,26,.55); display:grid; place-items:center;
+    opacity:0; transition:opacity .2s; pointer-events:none;
+  }
+  .gallery figure:hover .zoom{ opacity:1; }
+  .gallery .zoom svg{ width:14px; height:14px; stroke:#fff; fill:none; stroke-width:2; }
 
-  /* Awards list */
-  .awards{ margin:22px 0 0; padding:0; list-style:none; }
+  /* Lightbox */
+  .lightbox{
+    position:fixed; inset:0; z-index:60; display:none;
+    background:rgba(10,14,19,.9); backdrop-filter:blur(6px);
+    align-items:center; justify-content:center; padding:24px;
+  }
+  .lightbox.open{ display:flex; }
+  .lightbox .box{ max-width:920px; width:100%; }
+  .lightbox img{
+    max-width:100%; max-height:78vh; width:auto; height:auto;
+    display:block; margin:0 auto; border-radius:12px;
+    box-shadow:0 30px 80px -20px rgba(0,0,0,.8);
+  }
+  .lightbox .cap{ color:#E6ECF2; text-align:center; margin-top:14px; font-size:14px; max-width:70ch; margin-left:auto; margin-right:auto; }
+  .lightbox .lb-btn{
+    position:absolute; top:50%; transform:translateY(-50%);
+    width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.25);
+    background:rgba(255,255,255,.1); color:#fff; cursor:pointer; display:grid; place-items:center;
+  }
+  .lightbox .lb-btn:hover{ background:rgba(255,255,255,.22); }
+  .lightbox .lb-btn.prev{ left:18px; }
+  .lightbox .lb-btn.next{ right:18px; }
+  .lightbox .lb-btn.close{ top:18px; right:18px; transform:none; }
+  .lightbox .lb-btn svg{ width:18px; height:18px; stroke:#fff; fill:none; stroke-width:2; }
+
+  /* Awards */
+  .awards{ margin:22px 0 0; padding:0; list-style:none; display:grid; gap:8px; }
   .awards li{
-    padding:11px 0; border-top:1px solid var(--line);
+    display:flex; gap:12px; align-items:flex-start;
+    padding:12px 14px; background:var(--paper-raised);
+    border:1px solid var(--line); border-radius:10px;
     font-size:14.5px; color:var(--ink-soft);
   }
-  .awards li:first-child{ border-top:none; }
+  .awards li svg{ width:20px; height:20px; flex-shrink:0; margin-top:2px; }
   .awards li b{ color:var(--ink); font-weight:600; }
 
   /* Background timeline */
-  .bg-item{ padding:16px 0; border-top:1px solid var(--line); }
-  .bg-item:first-of-type{ border-top:none; padding-top:0; }
+  .timeline{ position:relative; margin-top:6px; padding-left:28px; }
+  .timeline::before{
+    content:""; position:absolute; left:8px; top:6px; bottom:6px; width:2px;
+    background:linear-gradient(var(--court), var(--brass));
+    border-radius:2px;
+  }
+  .bg-item{ position:relative; padding:12px 0 14px; }
+  .bg-item::before{
+    content:""; position:absolute; left:-25px; top:19px;
+    width:10px; height:10px; border-radius:50%;
+    background:var(--paper); border:2px solid var(--court);
+  }
   .bg-item .t1{ font-weight:600; font-size:15.5px; }
-  .bg-item .t2{ color:var(--ink-soft); font-size:14.5px; margin-top:3px; max-width:64ch; }
-
-  .pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:16px; }
+  .bg-item .t2{ color:var(--ink-soft); font-size:14.5px; margin-top:2px; max-width:66ch; }
+  .pill-row{ display:flex; flex-wrap:wrap; gap:10px; margin-top:18px; }
   .pill{
     background:var(--paper-raised); border:1px solid var(--line);
     border-radius:999px; padding:6px 13px; font-size:13.5px; color:var(--ink-soft);
+    transition:border-color .2s, color .2s;
   }
+  .pill:hover{ border-color:var(--court); color:var(--court); }
 
   /* Contact */
-  .contact p{ max-width:54ch; color:var(--ink-soft); }
-  .contact .links{ margin-top:18px; display:flex; gap:22px; flex-wrap:wrap; }
-  .contact .links a{ font-weight:600; font-size:15px; }
-
-  footer{ padding:30px 0 50px; color:var(--ink-soft); font-size:13px; }
-
-  @media (max-width:680px){
-    .hero h1{ font-size:36px; }
-    .court-graphic{ width:100px; }
-    .stats{ grid-template-columns:repeat(2, 1fr); }
-    .xp-row{ grid-template-columns:1fr; gap:4px; padding:20px 0; }
-    .gallery{ columns:1; }
-    nav.topnav .links{ gap:12px; }
-    nav.topnav .links a{ font-size:13px; }
+  .contact-box{
+    background:var(--paper-raised); border:1px solid var(--line);
+    border-radius:16px; padding:26px; box-shadow:var(--shadow);
   }
+  .contact p{ max-width:54ch; color:var(--ink-soft); margin:6px 0 0; }
+  .contact .links{ margin-top:18px; display:flex; gap:14px; flex-wrap:wrap; }
+  .contact .links a{
+    font-weight:600; font-size:14.5px;
+    background:var(--paper); border:1px solid var(--line); border-radius:8px;
+    padding:8px 14px; color:var(--ink);
+  }
+  .contact .links a:hover{ border-color:var(--court); color:var(--court); text-decoration:none; }
 
+  footer{ padding:26px 0 48px; color:var(--ink-soft); font-size:13px; }
+  footer .wrap{ display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+
+  @media (max-width:760px){
+    .vgrid{ grid-template-columns:1fr; }
+    .gallery{ grid-template-columns:repeat(2, 1fr); }
+    .gallery figure img{ height:150px; }
+  }
+  @media (max-width:680px){
+    .hero h1{ font-size:37px; }
+    .hero-art{ width:160px; }
+    .stats{ grid-template-columns:repeat(2, 1fr); }
+    nav.topnav .links a:not(.keep){ display:none; }
+    nav.topnav .links{ gap:12px; }
+  }
   @media (prefers-reduced-motion: reduce){
     html{ scroll-behavior:auto; }
+    *, *::before, *::after{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+    .chart-panel .bar{ transform:none; }
   }
 </style>
+<noscript><style>.reveal{opacity:1 !important;transform:none !important;}.chart-panel .bar{transform:none !important;}.panel{display:block !important;}</style></noscript>
 </head>
 <body>
 
-<nav class="topnav">
+<div id="progress" aria-hidden="true"></div>
+
+<nav class="topnav" aria-label="Main">
   <div class="wrap">
-    <span class="nm">Sarthak Singh</span>
+    <a class="brand" href="#top">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="var(--court)"/><circle cx="16" cy="16" r="6" fill="none" stroke="var(--paper)" stroke-width="2"/><circle cx="16" cy="16" r="1.8" fill="var(--brass)"/></svg>
+      Sarthak Singh
+    </a>
     <div class="links">
       <a href="#build">AI</a>
       <a href="#work">Work</a>
@@ -236,15 +413,19 @@
       <a href="#sport">Sport</a>
       <a href="#background">Background</a>
       <a href="#contact">Contact</a>
+      <button class="theme-btn keep" id="themeBtn" type="button" aria-label="Switch colour theme">
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2M5 5l1.4 1.4M17.6 17.6L19 19M19 5l-1.4 1.4M6.4 17.6L5 19"/></svg>
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>
+      </button>
     </div>
   </div>
 </nav>
 
-<header class="hero">
+<header class="hero" id="top">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-text">
-        <h1>Sarthak Singh</h1>
+        <h1>Sarthak <span class="accent">Singh</span></h1>
         <div class="role">Associate Consultant, Strategy&amp; (PwC)<span class="sep">·</span>IIT Delhi<span class="sep">·</span>Mumbai</div>
         <p class="lede">I work in consumer strategy by day — packaged food, quick-commerce, hospitality — and spend evenings <strong>building AI-native products end to end</strong>. Some are live, some I killed once the evidence didn't hold up. I also play a fair amount of squash.</p>
         <div class="links">
@@ -255,76 +436,178 @@
           <a href="https://github.com/singh-singularity">GitHub</a>
         </div>
       </div>
-      <div class="court-graphic" aria-hidden="true">
-        <svg viewBox="0 0 200 320" xmlns="http://www.w3.org/2000/svg">
-          <rect x="8" y="8" width="184" height="304" fill="none" stroke="#1F5C82" stroke-width="2"/>
-          <line x1="8" y1="152" x2="192" y2="152" stroke="#1F5C82" stroke-width="1.5"/>
-          <line x1="100" y1="152" x2="100" y2="312" stroke="#1F5C82" stroke-width="1.5"/>
-          <rect x="8" y="222" width="46" height="46" fill="none" stroke="#1F5C82" stroke-width="1.2" opacity="0.6"/>
-          <rect x="146" y="222" width="46" height="46" fill="none" stroke="#1F5C82" stroke-width="1.2" opacity="0.6"/>
-          <line x1="8" y1="105" x2="192" y2="105" stroke="#1F5C82" stroke-width="1" opacity="0.35"/>
+      <div class="hero-art" aria-hidden="true">
+        <svg viewBox="0 0 240 340" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="courtFill" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="var(--court-soft)"/>
+              <stop offset="1" stop-color="var(--paper-raised)"/>
+            </linearGradient>
+          </defs>
+          <rect x="26" y="14" width="188" height="312" rx="10" fill="url(#courtFill)" stroke="var(--line)"/>
+          <rect x="42" y="30" width="156" height="280" fill="none" stroke="var(--court)" stroke-width="2"/>
+          <line x1="42" y1="170" x2="198" y2="170" stroke="var(--court)" stroke-width="1.5"/>
+          <line x1="120" y1="170" x2="120" y2="310" stroke="var(--court)" stroke-width="1.5"/>
+          <line x1="42" y1="118" x2="198" y2="118" stroke="var(--court)" stroke-width="1" opacity="0.45"/>
+          <rect x="42" y="250" width="46" height="60" fill="none" stroke="var(--court)" stroke-width="1.4" opacity="0.7"/>
+          <rect x="152" y="250" width="46" height="60" fill="none" stroke="var(--court)" stroke-width="1.4" opacity="0.7"/>
+          <line x1="120" y1="30" x2="120" y2="60" stroke="var(--brass)" stroke-width="2"/>
+          <circle class="ball" cx="104" cy="128" r="11" fill="var(--brass)"/>
+          <circle class="ball" cx="104" cy="128" r="11" fill="none" stroke="var(--paper)" stroke-width="1" opacity="0.5"/>
+          <path d="M156 190 q18 8 0 16 M176 186 q26 12 0 24" fill="none" stroke="var(--court)" stroke-width="1.5" opacity="0.5" stroke-linecap="round"/>
         </svg>
       </div>
     </div>
 
-    <div class="stats" aria-label="Highlights">
-      <div class="stat"><div class="n">$9M</div><div class="l">annual revenue uplift from a general-trade plan (+17% YoY)</div></div>
-      <div class="stat"><div class="n">120k+</div><div class="l">quick-commerce SKUs scraped to track rival pricing</div></div>
-      <div class="stat"><div class="n">2 Gold</div><div class="l">at InterIIT — first ever squash gold for IIT Delhi</div></div>
-      <div class="stat"><div class="n">Sub-2h</div><div class="l">half marathon, alongside national-level squash</div></div>
+    <div class="stats reveal" aria-label="Highlights">
+      <div class="stat">
+        <div class="n">$9M</div>
+        <div class="l">annual revenue uplift from a general-trade plan (+17% YoY)</div>
+      </div>
+      <div class="stat">
+        <div class="n">120k+</div>
+        <div class="l">quick-commerce SKUs scraped to track rival pricing</div>
+      </div>
+      <div class="stat">
+        <div class="n">2 Gold</div>
+        <div class="l">at InterIIT — first ever squash gold for IIT Delhi</div>
+      </div>
+      <div class="stat">
+        <div class="n">Sub-2h</div>
+        <div class="l">half marathon, alongside national-level squash</div>
+      </div>
     </div>
   </div>
 </header>
 
 <section id="build">
   <div class="wrap">
-    <div class="kicker">AI-native, with proof</div>
-    <h2>Building with AI</h2>
-    <p class="intro">I learn new models and tools by shipping with them, not by reading about them. Each project below includes the choice I made and the trade-off I accepted.</p>
+    <div class="kicker reveal">AI-native, with proof</div>
+    <h2 class="reveal">Building with AI</h2>
+    <p class="intro reveal">I learn new models and tools by shipping with them, not by reading about them. Each project below includes the choice I made and the trade-off I accepted.</p>
 
-    <div class="build-card">
-      <div class="bc-head">
-        <h3>Thali Track — photo-to-macros for Indian food</h3>
-        <span class="status live">Live</span>
+    <div class="cards">
+      <div class="build-card reveal">
+        <div class="bc-top">
+          <div class="bc-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <circle cx="20" cy="20" r="15" stroke="var(--court)" stroke-width="2.5"/>
+              <path d="M20 8a12 12 0 0110.4 6" stroke="var(--brass)" stroke-width="3" stroke-linecap="round"/>
+              <circle cx="20" cy="20" r="4" fill="var(--court)"/>
+              <path d="M20 20l6-6" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="bc-head">
+              <h3>Thali Track — photo-to-macros for Indian food</h3>
+              <span class="status live">Live</span>
+            </div>
+            <p>A daily nutrition tracker built for my parents and friends. Pick a typical Indian dish from a list, or snap a photo of the plate. A vision model identifies the dishes; the app then shows calories, protein, carbs, fat and fiber left for the day, with exercise credit and a goal-weight timeline.</p>
+          </div>
+        </div>
+        <div class="tradeoff"><b>Choice:</b> the model never logs food silently. It always asks the user to confirm and adjust quantity before saving. <b>Trade-off:</b> one extra tap per meal, in exchange for trust — a wrong calorie count the user did not approve is worse than a missing one.</div>
+        <div class="tradeoff"><b>Choice:</b> local-first, with no backend or account. Data stays in the browser; a PIN keeps family members out of each other's logs; each user brings their own API key. <b>Trade-off:</b> no cross-device sync, but zero server cost and no personal health data stored by me.</div>
+        <a class="go" href="./projects/health-tracker/">Open the tracker →</a>
       </div>
-      <p>A daily nutrition tracker built for my parents and friends. Pick a typical Indian dish from a list, or snap a photo of the plate. A vision model identifies the dishes; the app then shows calories, protein, carbs, fat and fiber left for the day, with exercise credit and a goal-weight timeline.</p>
-      <div class="tradeoff"><b>Choice:</b> the model never logs food silently. It always asks the user to confirm and adjust quantity before saving. <b>Trade-off:</b> one extra tap per meal, in exchange for trust — a wrong calorie count the user did not approve is worse than a missing one.</div>
-      <div class="tradeoff"><b>Choice:</b> local-first, with no backend or account. Data stays in the browser; a PIN keeps family members out of each other's logs; each user brings their own API key. <b>Trade-off:</b> no cross-device sync, but zero server cost and no personal health data stored by me.</div>
-      <a class="go" href="./projects/health-tracker/">Open the tracker →</a>
-    </div>
 
-    <div class="build-card">
-      <div class="bc-head">
-        <h3>Shelfproof — quick-commerce retail-media audit</h3>
-        <span class="status case">Case study</span>
+      <div class="build-card reveal">
+        <div class="bc-top">
+          <div class="bc-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <rect x="6" y="7" width="28" height="7" rx="1.5" stroke="var(--court)" stroke-width="2"/>
+              <rect x="6" y="17" width="20" height="7" rx="1.5" stroke="var(--court)" stroke-width="2"/>
+              <rect x="6" y="27" width="12" height="7" rx="1.5" stroke="var(--court)" stroke-width="2"/>
+              <circle cx="29" cy="27" r="6" stroke="var(--brass)" stroke-width="2"/>
+              <path d="M33.5 31.5L37 35" stroke="var(--brass)" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <div>
+            <div class="bc-head">
+              <h3>Shelfproof — quick-commerce retail-media audit</h3>
+              <span class="status case">Case study</span>
+            </div>
+            <p>Chosen from a structured gap analysis. A weekly audit of quick-commerce retail media for Indian consumer brands, built through to a working audit module, a landing page, and a first-customer outreach package.</p>
+          </div>
+        </div>
+        <div class="tradeoff"><b>Choice:</b> I killed it. <b>Why:</b> the market read as too saturated to defend long-term once I looked at who pays and how easily the audit could be copied. Owning the kill early saved months.</div>
       </div>
-      <p>Chosen from a structured gap analysis. A weekly audit of quick-commerce retail media for Indian consumer brands, built through to a working audit module, a landing page, and a first-customer outreach package.</p>
-      <div class="tradeoff"><b>Choice:</b> I killed it. <b>Why:</b> the market read as too saturated to defend long-term once I looked at who pays and how easily the audit could be copied. Owning the kill early saved months.</div>
-    </div>
 
-    <div class="build-card">
-      <div class="bc-head">
-        <h3>Kasauti — reference materials for food-testing labs</h3>
-        <span class="status case">Case study</span>
+      <div class="build-card reveal">
+        <div class="bc-top">
+          <div class="bc-icon" aria-hidden="true">
+            <svg viewBox="0 0 40 40" fill="none">
+              <path d="M16 6h8M17 6v9l-7 14a4 4 0 003.6 5.8h12.8A4 4 0 0030 29l-7-14V6" stroke="var(--court)" stroke-width="2" stroke-linejoin="round"/>
+              <path d="M12.5 25h15" stroke="var(--brass)" stroke-width="2" stroke-linecap="round"/>
+              <circle cx="18" cy="29" r="1.6" fill="var(--brass)"/>
+              <circle cx="23" cy="27" r="1.2" fill="var(--court)"/>
+            </svg>
+          </div>
+          <div>
+            <div class="bc-head">
+              <h3>Kasauti — reference materials for food-testing labs</h3>
+              <span class="status case">Case study</span>
+            </div>
+            <p>An exploration into matrix-matched quality-control samples for Indian food-testing labs, with a path to NABL/ISO 17034 accreditation. I built the business case, a lab target list, and a working ISO Guide 35 uncertainty-budget calculator.</p>
+          </div>
+        </div>
+        <div class="tradeoff"><b>Choice:</b> set it aside to focus my search inside health and wellness. <b>Why:</b> the sales cycle and accreditation path were long, and my edge was closer to consumer products.</div>
       </div>
-      <p>An exploration into matrix-matched quality-control samples for Indian food-testing labs, with a path to NABL/ISO 17034 accreditation. I built the business case, a lab target list, and a working ISO Guide 35 uncertainty-budget calculator.</p>
-      <div class="tradeoff"><b>Choice:</b> set it aside to focus my search inside health and wellness. <b>Why:</b> the sales cycle and accreditation path were long, and my edge was closer to consumer products.</div>
     </div>
   </div>
 </section>
 
 <section id="work">
   <div class="wrap">
-    <div class="kicker">Client work, investing, research</div>
-    <h2>Work</h2>
+    <div class="kicker reveal">Client work, investing, research</div>
+    <h2 class="reveal">Work</h2>
+    <p class="intro reveal">Measured outcomes from consulting and founder's-office roles. Pick a role to see the detail.</p>
 
-    <div class="xp-row">
-      <div class="when">Jul 2025 — Present</div>
-      <div>
-        <div class="role">Associate Consultant</div>
-        <div class="org">Strategy&amp; (PwC)</div>
+    <div class="chart-panel reveal" aria-label="Measured client impact">
+      <div class="ct"><b>Quantified impact across roles</b><span>annual value, stated where the work reported it</span></div>
+      <svg viewBox="0 0 720 208" role="img" aria-label="Bar chart: general trade $9M, alternate channels $3.5M, supply chain $1.2M saved">
+        <g font-family="IBM Plex Sans, sans-serif" font-size="13.5" fill="var(--ink-soft)">
+          <text x="0" y="34">General trade</text>
+          <text x="0" y="98">Alternate channels</text>
+          <text x="0" y="162">Supply chain</text>
+        </g>
+        <g>
+          <rect x="170" y="16" width="450" height="24" rx="5" fill="var(--paper)"/>
+          <rect class="bar" x="170" y="16" width="450" height="24" rx="5" fill="var(--court)"/>
+          <text x="632" y="34" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="var(--ink)">$9.0M</text>
+          <text x="632" y="49" font-size="11" fill="var(--brass)" font-family="IBM Plex Mono, monospace">+17% YoY</text>
 
-        <div class="xp-block">
+          <rect x="170" y="80" width="450" height="24" rx="5" fill="var(--paper)"/>
+          <rect class="bar" x="170" y="80" width="175" height="24" rx="5" fill="var(--court)" style="transition-delay:.12s"/>
+          <text x="632" y="98" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="var(--ink)">$3.5M</text>
+          <text x="632" y="113" font-size="11" fill="var(--brass)" font-family="IBM Plex Mono, monospace">+28% YoY</text>
+
+          <rect x="170" y="144" width="450" height="24" rx="5" fill="var(--paper)"/>
+          <rect class="bar" x="170" y="144" width="60" height="24" rx="5" fill="var(--brass)" style="transition-delay:.24s"/>
+          <text x="632" y="162" font-family="IBM Plex Mono, monospace" font-size="14" font-weight="500" fill="var(--ink)">$1.2M</text>
+          <text x="632" y="177" font-size="11" fill="var(--ink-soft)" font-family="IBM Plex Mono, monospace">saved</text>
+        </g>
+      </svg>
+    </div>
+
+    <div class="tabs reveal" role="tablist" aria-label="Roles">
+      <button class="tab" role="tab" id="tab-0" aria-selected="true" aria-controls="panel-0" data-i="0">Strategy&amp; (PwC)</button>
+      <button class="tab" role="tab" id="tab-1" aria-selected="false" aria-controls="panel-1" data-i="1">BlueGreen Ventures</button>
+      <button class="tab" role="tab" id="tab-2" aria-selected="false" aria-controls="panel-2" data-i="2">Nomura Research Institute</button>
+      <button class="tab" role="tab" id="tab-3" aria-selected="false" aria-controls="panel-3" data-i="3">Impactverse</button>
+      <button class="tab" role="tab" id="tab-4" aria-selected="false" aria-controls="panel-4" data-i="4">CredFlow</button>
+    </div>
+
+    <div class="panel active reveal" role="tabpanel" id="panel-0" aria-labelledby="tab-0">
+      <div class="xp-card">
+        <div class="xp-top">
+          <div class="xp-logo" aria-hidden="true">S&amp;</div>
+          <div>
+            <div class="role">Associate Consultant</div>
+            <div class="org">Strategy&amp; (PwC)</div>
+          </div>
+          <div class="when">Jul 2025 — Present</div>
+        </div>
+        <div class="xp-block" style="border-top:none; margin-top:12px; padding-top:0;">
           <div class="bt">Packaged-food manufacturer · $170M topline</div>
           <ul>
             <li><b>General trade:</b> steered go-to-market execution for a <b>$9M annual revenue uplift (+17% YoY)</b> through market prioritisation and incentives.</li>
@@ -334,7 +617,6 @@
             <li><b>Sales governance &amp; analytics:</b> raised salesman productivity by 30% with automated KPI tracking (geo-tagging, active calls, beat planning); automated MIS reporting across sales and supply chain.</li>
           </ul>
         </div>
-
         <div class="xp-block">
           <div class="bt">Hotel and restaurant chain · $100M valuation</div>
           <ul>
@@ -346,53 +628,81 @@
       </div>
     </div>
 
-    <div class="xp-row">
-      <div class="when">Mar — Jun 2025</div>
-      <div>
-        <div class="role">Founder's Office Intern, Venture Associate — Investments</div>
-        <div class="org">BlueGreen Ventures, New Delhi</div>
-        <ul style="margin-top:8px;">
-          <li>Piloted a state venture investment tender seeking <b>$2.5M</b> capital allocation, with government liaison and regulatory submissions.</li>
-          <li>Helped secure <b>$4.5M</b> in funds by crafting pitch decks for sustainability deals.</li>
-          <li>Built a climate-tech investment framework on impact, scalability and profitability.</li>
-        </ul>
+    <div class="panel reveal" role="tabpanel" id="panel-1" aria-labelledby="tab-1" hidden>
+      <div class="xp-card">
+        <div class="xp-top">
+          <div class="xp-logo" aria-hidden="true">BG</div>
+          <div>
+            <div class="role">Founder's Office Intern, Venture Associate — Investments</div>
+            <div class="org">BlueGreen Ventures, New Delhi</div>
+          </div>
+          <div class="when">Mar — Jun 2025</div>
+        </div>
+        <div class="xp-block">
+          <ul>
+            <li>Piloted a state venture investment tender seeking <b>$2.5M</b> capital allocation, with government liaison and regulatory submissions.</li>
+            <li>Helped secure <b>$4.5M</b> in funds by crafting pitch decks for sustainability deals.</li>
+            <li>Built a climate-tech investment framework on impact, scalability and profitability.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <div class="xp-row">
-      <div class="when">May — Jul 2024</div>
-      <div>
-        <div class="role">Summer Consultant, Strategic Design</div>
-        <div class="org">Nomura Research Institute, Gurgaon</div>
-        <ul style="margin-top:8px;">
-          <li><b>Urban planning:</b> led a market expansion study for a Japanese firm's <b>$100M</b> electronics infra project.</li>
-          <li><b>Semiconductors:</b> assessed India's chip manufacturing potential across 22 firms, informing <b>$150M</b> foreign institutional investment.</li>
-          <li><b>Carbon compliance:</b> quantified a 25% profitability risk to exporters from the EU carbon border tax (CBAM), driving adoption of a carbon tracker.</li>
-        </ul>
+    <div class="panel reveal" role="tabpanel" id="panel-2" aria-labelledby="tab-2" hidden>
+      <div class="xp-card">
+        <div class="xp-top">
+          <div class="xp-logo" aria-hidden="true">N</div>
+          <div>
+            <div class="role">Summer Consultant, Strategic Design</div>
+            <div class="org">Nomura Research Institute, Gurgaon</div>
+          </div>
+          <div class="when">May — Jul 2024</div>
+        </div>
+        <div class="xp-block">
+          <ul>
+            <li><b>Urban planning:</b> led a market expansion study for a Japanese firm's <b>$100M</b> electronics infra project.</li>
+            <li><b>Semiconductors:</b> assessed India's chip manufacturing potential across 22 firms, informing <b>$150M</b> foreign institutional investment.</li>
+            <li><b>Carbon compliance:</b> quantified a 25% profitability risk to exporters from the EU carbon border tax (CBAM), driving adoption of a carbon tracker.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <div class="xp-row">
-      <div class="when">Jun — Jul 2023</div>
-      <div>
-        <div class="role">Founder's Office Intern</div>
-        <div class="org">Impactverse, New Delhi</div>
-        <ul style="margin-top:8px;">
-          <li>Helped raise <b>$500K</b> from CSRs to design India's first Impact Bond for rural enterprises, with 40+ active rural investors.</li>
-          <li>Wrote a white paper on outcome measurement and outcome pricing.</li>
-        </ul>
+    <div class="panel reveal" role="tabpanel" id="panel-3" aria-labelledby="tab-3" hidden>
+      <div class="xp-card">
+        <div class="xp-top">
+          <div class="xp-logo" aria-hidden="true">I</div>
+          <div>
+            <div class="role">Founder's Office Intern</div>
+            <div class="org">Impactverse, New Delhi</div>
+          </div>
+          <div class="when">Jun — Jul 2023</div>
+        </div>
+        <div class="xp-block">
+          <ul>
+            <li>Helped raise <b>$500K</b> from CSRs to design India's first Impact Bond for rural enterprises, with 40+ active rural investors.</li>
+            <li>Wrote a white paper on outcome measurement and outcome pricing.</li>
+          </ul>
+        </div>
       </div>
     </div>
 
-    <div class="xp-row">
-      <div class="when">Jun — Jul 2022</div>
-      <div>
-        <div class="role">Founder's Office Intern, Operations &amp; Strategy</div>
-        <div class="org">CredFlow, New Delhi</div>
-        <ul style="margin-top:8px;">
-          <li>Generated 130+ B2B leads at 30% lower cost per lead than Meta campaigns; launched targeted SMS campaigns and co-created a scouting tool.</li>
-          <li>Conceptualised a webinar series at $1.5k per session and cut 100+ support tickets by 40 days with no added spend.</li>
-        </ul>
+    <div class="panel reveal" role="tabpanel" id="panel-4" aria-labelledby="tab-4" hidden>
+      <div class="xp-card">
+        <div class="xp-top">
+          <div class="xp-logo" aria-hidden="true">CF</div>
+          <div>
+            <div class="role">Founder's Office Intern, Operations &amp; Strategy</div>
+            <div class="org">CredFlow, New Delhi</div>
+          </div>
+          <div class="when">Jun — Jul 2022</div>
+        </div>
+        <div class="xp-block">
+          <ul>
+            <li>Generated 130+ B2B leads at 30% lower cost per lead than Meta campaigns; launched targeted SMS campaigns and co-created a scouting tool.</li>
+            <li>Conceptualised a webinar series at $1.5k per session and cut 100+ support tickets by 40 days with no added spend.</li>
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -400,128 +710,237 @@
 
 <section id="ventures">
   <div class="wrap">
-    <div class="kicker">Outside client work</div>
-    <h2>Ventures &amp; projects</h2>
-    <p class="intro">A few things I've built end to end — some live, some deliberately shelved once the evidence didn't hold up. I'd rather show the kill discipline than pretend everything worked.</p>
+    <div class="kicker reveal">Outside client work</div>
+    <h2 class="reveal">Ventures &amp; projects</h2>
+    <p class="intro reveal">A few things I've built end to end — some live, some deliberately shelved once the evidence didn't hold up. I'd rather show the kill discipline than pretend everything worked.</p>
 
-    <div class="venture">
-      <div class="venture-head">
-        <h3>Thali Track</h3>
-        <span class="status live">Live</span>
-      </div>
-      <p>A daily nutrition and macro tracker built for my parents and friends. Pick a typical Indian dish from a list or snap a photo of the plate — it identifies what's there, asks you to confirm, then shows calories, protein, carbs, fat and fiber left for the day. Also handles exercise credit and a weight-goal timeline.</p>
-      <a class="go" href="./projects/health-tracker/">Open the tracker →</a>
-    </div>
+    <div class="vgrid">
+      <article class="venture reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 420 118" preserveAspectRatio="xMidYMid slice">
+            <rect width="420" height="118" fill="var(--court-soft)"/>
+            <circle cx="78" cy="59" r="36" fill="none" stroke="var(--court)" stroke-width="4" opacity=".25"/>
+            <circle cx="78" cy="59" r="36" fill="none" stroke="var(--court)" stroke-width="5" stroke-dasharray="160 226" stroke-linecap="round" transform="rotate(-90 78 59)"/>
+            <circle cx="78" cy="59" r="24" fill="none" stroke="var(--brass)" stroke-width="4" stroke-dasharray="95 151" stroke-linecap="round" transform="rotate(-90 78 59)"/>
+            <circle cx="78" cy="59" r="12" fill="var(--paper-raised)" stroke="var(--line)" stroke-width="2"/>
+            <g stroke="var(--court)" stroke-width="2.5" fill="none" stroke-linecap="round">
+              <path d="M150 78h150M150 58h110M150 38h180"/>
+            </g>
+            <rect x="150" y="70" width="120" height="16" rx="4" fill="var(--paper-raised)" opacity=".7"/>
+            <circle cx="352" cy="38" r="6" fill="var(--brass)"/>
+            <circle cx="352" cy="58" r="6" fill="var(--court)" opacity=".6"/>
+            <circle cx="352" cy="78" r="6" fill="var(--court)" opacity=".35"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="venture-head">
+            <h3>Thali Track</h3>
+            <span class="status live">Live</span>
+          </div>
+          <p>A daily nutrition and macro tracker built for my parents and friends. Pick a typical Indian dish from a list or snap a photo of the plate — it identifies what's there, asks you to confirm, then shows calories, protein, carbs, fat and fiber left for the day. Also handles exercise credit and a weight-goal timeline.</p>
+          <a class="go" href="./projects/health-tracker/">Open the tracker →</a>
+        </div>
+      </article>
 
-    <div class="venture">
-      <div class="venture-head">
-        <h3>Saathi</h3>
-        <span class="status live">Live</span>
-      </div>
-      <p>A gig marketplace for physical, in-person errands — from grocery runs to hospital admission and discharge paperwork. Built around three worker tiers (companion, coordinator, specialist), with the hospital-support line built as the beachhead for NRI children managing eldercare for parents back home. Eight everyday services are bookable in Pune today.</p>
-    </div>
+      <article class="venture reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 420 118" preserveAspectRatio="xMidYMid slice">
+            <rect width="420" height="118" fill="var(--court-soft)"/>
+            <path d="M40 90 C 120 90, 140 28, 210 28 S 300 90, 380 90" fill="none" stroke="var(--court)" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 12"/>
+            <g>
+              <circle cx="40" cy="90" r="12" fill="var(--paper-raised)" stroke="var(--court)" stroke-width="3"/>
+              <circle cx="40" cy="90" r="4" fill="var(--brass)"/>
+              <circle cx="210" cy="28" r="14" fill="var(--paper-raised)" stroke="var(--brass)" stroke-width="3"/>
+              <path d="M210 20v8l5 3" fill="none" stroke="var(--brass)" stroke-width="2.5" stroke-linecap="round"/>
+              <circle cx="380" cy="90" r="12" fill="var(--paper-raised)" stroke="var(--court)" stroke-width="3"/>
+              <path d="M374 90l4 4 8-8" fill="none" stroke="var(--court)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="venture-head">
+            <h3>Saathi</h3>
+            <span class="status live">Live</span>
+          </div>
+          <p>A gig marketplace for physical, in-person errands — from grocery runs to hospital admission and discharge paperwork. Built around three worker tiers (companion, coordinator, specialist), with the hospital-support line built as the beachhead for NRI children managing eldercare for parents back home. Eight everyday services are bookable in Pune today.</p>
+        </div>
+      </article>
 
-    <div class="venture">
-      <div class="venture-head">
-        <h3>Shelfproof</h3>
-        <span class="status case">Case study</span>
-      </div>
-      <p>Picked from a structured gap analysis, not an idea I started with: a weekly audit of quick-commerce retail media for Indian consumer brands. Built through to a working audit module, a landing page, and a first-customer outreach package — then shelved once the market read as too saturated to defend long-term.</p>
-    </div>
+      <article class="venture reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 420 118" preserveAspectRatio="xMidYMid slice">
+            <rect width="420" height="118" fill="var(--court-soft)"/>
+            <g stroke="var(--court)" stroke-width="2.5">
+              <line x1="40" y1="38" x2="270" y2="38"/>
+              <line x1="40" y1="64" x2="270" y2="64"/>
+              <line x1="40" y1="90" x2="270" y2="90"/>
+            </g>
+            <g fill="var(--paper-raised)" stroke="var(--court)" stroke-width="2.5">
+              <rect x="52" y="22" width="22" height="32" rx="3"/>
+              <rect x="84" y="48" width="22" height="32" rx="3"/>
+              <rect x="116" y="30" width="22" height="24" rx="3"/>
+              <rect x="148" y="54" width="22" height="26" rx="3"/>
+              <rect x="180" y="18" width="22" height="36" rx="3"/>
+              <rect x="212" y="40" width="22" height="40" rx="3"/>
+            </g>
+            <circle cx="318" cy="56" r="30" fill="none" stroke="var(--brass)" stroke-width="5"/>
+            <line x1="340" y1="78" x2="368" y2="106" stroke="var(--brass)" stroke-width="7" stroke-linecap="round"/>
+            <path d="M306 56l9 9 16-18" fill="none" stroke="var(--brass)" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="venture-head">
+            <h3>Shelfproof</h3>
+            <span class="status case">Case study</span>
+          </div>
+          <p>Picked from a structured gap analysis, not an idea I started with: a weekly audit of quick-commerce retail media for Indian consumer brands. Built through to a working audit module, a landing page, and a first-customer outreach package — then shelved once the market read as too saturated to defend long-term.</p>
+        </div>
+      </article>
 
-    <div class="venture">
-      <div class="venture-head">
-        <h3>Kasauti</h3>
-        <span class="status case">Case study</span>
-      </div>
-      <p>An exploration into reference-materials manufacturing — matrix-matched quality-control samples for Indian food-testing labs, with a path to NABL/ISO 17034 accreditation. Built the business case, a lab target list, and a working ISO Guide 35 uncertainty-budget calculator, then set it aside to focus the search inside health and wellness.</p>
+      <article class="venture reveal">
+        <div class="art" aria-hidden="true">
+          <svg viewBox="0 0 420 118" preserveAspectRatio="xMidYMid slice">
+            <rect width="420" height="118" fill="var(--court-soft)"/>
+            <g stroke="var(--court)" stroke-width="2.5" fill="none" opacity=".5">
+              <path d="M0 32h420M0 64h420M0 96h420"/>
+            </g>
+            <path d="M170 16h80" stroke="var(--court)" stroke-width="4" stroke-linecap="round"/>
+            <path d="M182 16v22l-22 44a9 9 0 008 13h64a9 9 0 008-13l-22-44V16" fill="var(--paper-raised)" stroke="var(--court)" stroke-width="4" stroke-linejoin="round"/>
+            <path d="M168 70h84" stroke="var(--brass)" stroke-width="3"/>
+            <circle cx="196" cy="82" r="5" fill="var(--brass)"/>
+            <circle cx="214" cy="78" r="4" fill="var(--court)"/>
+            <circle cx="228" cy="84" r="3" fill="var(--court)" opacity=".6"/>
+            <g transform="translate(300 28)">
+              <path d="M12 0l4 8 9 1-6.5 6.2 1.6 9.3L12 20l-8.1 4.5 1.6-9.3L-1 9l9-1z" fill="var(--brass)"/>
+            </g>
+          </svg>
+        </div>
+        <div class="body">
+          <div class="venture-head">
+            <h3>Kasauti</h3>
+            <span class="status case">Case study</span>
+          </div>
+          <p>An exploration into reference-materials manufacturing — matrix-matched quality-control samples for Indian food-testing labs, with a path to NABL/ISO 17034 accreditation. Built the business case, a lab target list, and a working ISO Guide 35 uncertainty-budget calculator, then set it aside to focus the search inside health and wellness.</p>
+        </div>
+      </article>
     </div>
   </div>
 </section>
 
 <section id="sport">
   <div class="wrap">
-    <div class="kicker">Squash, running, and leading a team</div>
-    <h2>Sport &amp; leadership</h2>
-    <p class="intro">I captained IIT Delhi's squash team to the institute's first InterIIT gold. I also ran a sub-2-hour half marathon and served as Sports Secretary of Karakoram House. The same habits — turning up daily, keeping a team together, handling a loss — carry into how I work.</p>
+    <div class="kicker reveal">Squash, running, and leading a team</div>
+    <h2 class="reveal">Sport &amp; leadership</h2>
+    <p class="intro reveal">I captained IIT Delhi's squash team to the institute's first InterIIT gold. I also ran a sub-2-hour half marathon and served as Sports Secretary of Karakoram House. The same habits — turning up daily, keeping a team together, handling a loss — carry into how I work.</p>
 
-    <div class="gallery">
-      <figure>
+    <div class="filters reveal" role="group" aria-label="Photo filters">
+      <button class="tab" type="button" data-filter="all" aria-pressed="true">All</button>
+      <button class="tab" type="button" data-filter="squash" aria-pressed="false">Squash</button>
+      <button class="tab" type="button" data-filter="running" aria-pressed="false">Running</button>
+      <button class="tab" type="button" data-filter="campus" aria-pressed="false">IIT Delhi life</button>
+    </div>
+
+    <div class="gallery reveal" id="gallery">
+      <figure data-cat="squash" data-cap="InterIIT squash champion. IIT Delhi's first InterIIT gold in squash.">
         <img src="assets/photos/squash-trophy.jpg" alt="Sarthak lifting the InterIIT squash winner trophy in the squash court" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>InterIIT squash champion.</b> IIT Delhi's first InterIIT gold in squash.</figcaption>
       </figure>
-      <figure>
+      <figure data-cat="squash" data-cap="The squad. IIT Delhi squash team with InterIIT trophies and medals.">
         <img src="assets/photos/squash-team.jpg" alt="IIT Delhi squash team with trophies and medals" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>The squad.</b> IIT Delhi squash team with InterIIT trophies and medals.</figcaption>
       </figure>
-      <figure>
+      <figure data-cat="campus" data-cap="InterIIT Sports Meet 2023. On the podium at IIT Gandhinagar.">
         <img src="assets/photos/interiit-2023.jpg" alt="IIT Delhi team on the podium holding a trophy at InterIIT Sports Meet 2023" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>InterIIT Sports Meet 2023.</b> On the podium at IIT Gandhinagar.</figcaption>
       </figure>
-      <figure>
+      <figure data-cat="squash" data-cap="Racketlon World Tour Finals, Mumbai. Medal and certificate with my partner.">
         <img src="assets/photos/racketlon.jpg" alt="Sarthak with a partner holding medals and certificates at the Racketlon World Tour Finals in Mumbai" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>Racketlon World Tour Finals, Mumbai.</b> Medal and certificate with my partner.</figcaption>
       </figure>
-      <figure>
+      <figure data-cat="running" data-cap="My City My Run, 21 km. Finished under two hours.">
         <img src="assets/photos/half-marathon.jpg" alt="Group of runners with medals after a 21 km run in Delhi" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>My City My Run, 21 km.</b> Finished under two hours.</figcaption>
       </figure>
-      <figure>
+      <figure data-cat="running" data-cap="Night runs. Half marathon training with a friend.">
         <img src="assets/photos/night-run.jpg" alt="Sarthak running at night with a friend" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>Night runs.</b> Half marathon training with a friend.</figcaption>
       </figure>
-      <figure>
+      <figure data-cat="campus" data-cap="Karakoram House, IIT Delhi. Pride of Karakoram award and house trophies, 2024–25.">
         <img src="assets/photos/karakoram-trophies.jpg" alt="Sarthak standing behind a row of trophies outside Karakoram House at IIT Delhi" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>Karakoram House, IIT Delhi.</b> Pride of Karakoram award and house trophies, 2024–25.</figcaption>
       </figure>
-      <figure>
+      <figure data-cat="campus" data-cap="Convocation, IIT Delhi, 2025. B.Tech + M.Tech, with my parents.">
         <img src="assets/photos/convocation.jpg" alt="Sarthak in graduation robes with his parents at IIT Delhi convocation" loading="lazy">
+        <span class="zoom" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16 16l5 5M11 8v6M8 11h6"/></svg></span>
         <figcaption><b>Convocation, IIT Delhi, 2025.</b> B.Tech + M.Tech, with my parents.</figcaption>
       </figure>
     </div>
 
-    <ul class="awards">
-      <li><b>Institute's Best Sportsperson Scholarship</b> — sole recipient among 2,000 applicants; undefeated in three InterIIT sports tournaments (2023–24)</li>
-      <li><b>Best Team of the Year</b> — institute squash team (2023–24)</li>
-      <li><b>Institute Squash Captain</b> — raised the annual squash fund by 200% YoY from alumni</li>
-      <li><b>Sports Secretary, Karakoram House</b> — led a three-tier team to 18+ gold medals; doubled the hostel sports budget</li>
-      <li><b>InterIIT and Sportech</b> — 2 gold, 1 silver across squash; national-level player in 6+ tournaments</li>
-      <li><b>Other sport</b> — gold in running, silver in badminton, bronze in aquatics at institute events</li>
+    <ul class="awards reveal">
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--brass)" stroke-width="2"><circle cx="12" cy="9" r="5"/><path d="M8.5 13.5L7 22l5-3 5 3-1.5-8.5" stroke-linejoin="round"/></svg>
+        <span><b>Institute's Best Sportsperson Scholarship</b> — sole recipient among 2,000 applicants; undefeated in three InterIIT sports tournaments (2023–24)</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--court)" stroke-width="2"><path d="M8 3h8v5a4 4 0 01-8 0V3z"/><path d="M8 5H4v2a3 3 0 003 3M16 5h4v2a3 3 0 01-3 3M12 12v5M8 21h8M9 17h6v4H9z" stroke-linejoin="round"/></svg>
+        <span><b>Best Team of the Year</b> — institute squash team (2023–24)</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--brass)" stroke-width="2"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3"/></svg>
+        <span><b>Institute Squash Captain</b> — raised the annual squash fund by 200% YoY from alumni</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--court)" stroke-width="2"><path d="M4 20V9l8-5 8 5v11" stroke-linejoin="round"/><path d="M9 20v-6h6v6"/></svg>
+        <span><b>Sports Secretary, Karakoram House</b> — led a three-tier team to 18+ gold medals; doubled the hostel sports budget</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--brass)" stroke-width="2"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6L3.3 9.3l6.1-.7z" stroke-linejoin="round"/></svg>
+        <span><b>InterIIT and Sportech</b> — 2 gold, 1 silver across squash; national-level player in 6+ tournaments</span>
+      </li>
+      <li>
+        <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="var(--court)" stroke-width="2"><path d="M3 17l5-6 4 3 4-7 5 5" stroke-linecap="round" stroke-linejoin="round"/><path d="M3 21h18"/></svg>
+        <span><b>Other sport</b> — gold in running, silver in badminton, bronze in aquatics at institute events</span>
+      </li>
     </ul>
   </div>
 </section>
 
 <section id="background">
   <div class="wrap">
-    <div class="kicker">Education, research, and awards</div>
-    <h2>Background</h2>
+    <div class="kicker reveal">Education, research, and awards</div>
+    <h2 class="reveal">Background</h2>
 
-    <div class="bg-item">
-      <div class="t1">B.Tech &amp; M.Tech, Chemical Engineering — IIT Delhi</div>
-      <div class="t2">2025 · GPA 8.54 · Department Rank 4</div>
+    <div class="timeline reveal">
+      <div class="bg-item">
+        <div class="t1">B.Tech &amp; M.Tech, Chemical Engineering — IIT Delhi</div>
+        <div class="t2">2025 · GPA 8.54 · Department Rank 4</div>
+      </div>
+      <div class="bg-item">
+        <div class="t1">Published research, International Journal of Gas Science</div>
+        <div class="t2">2024–25 · Sole author, on air-contaminant destruction (Claus process)</div>
+      </div>
+      <div class="bg-item">
+        <div class="t1">National Defence Academy — AIR 113</div>
+        <div class="t2">Among 600,000 candidates · Indian Naval Scholarship awarded three times</div>
+      </div>
+      <div class="bg-item">
+        <div class="t1">Scholarships and awards</div>
+        <div class="t2">MHRD scholarship (twice) · Outstanding contribution to the Chemical Engineering department · Pride of Karakoram, sole recipient (2024–25)</div>
+      </div>
+      <div class="bg-item">
+        <div class="t1">Beyond the lab</div>
+        <div class="t2">Mentored 1,250+ freshers · Top 5 finalist, Sustainable Industrial Design Challenge (400+ participants, IIT Bombay) · Volunteer teacher in rural Madhya Pradesh</div>
+      </div>
     </div>
 
-    <div class="bg-item">
-      <div class="t1">Published research, International Journal of Gas Science</div>
-      <div class="t2">2024–25 · Sole author, on air-contaminant destruction (Claus process)</div>
-    </div>
-
-    <div class="bg-item">
-      <div class="t1">National Defence Academy — AIR 113</div>
-      <div class="t2">Among 600,000 candidates · Indian Naval Scholarship awarded three times</div>
-    </div>
-
-    <div class="bg-item">
-      <div class="t1">Scholarships and awards</div>
-      <div class="t2">MHRD scholarship (twice) · Outstanding contribution to the Chemical Engineering department · Pride of Karakoram, sole recipient (2024–25)</div>
-    </div>
-
-    <div class="bg-item">
-      <div class="t1">Beyond the lab</div>
-      <div class="t2">Mentored 1,250+ freshers · Top 5 finalist, Sustainable Industrial Design Challenge (400+ participants, IIT Bombay) · Volunteer teacher in rural Madhya Pradesh</div>
-    </div>
-
-    <div class="pill-row" aria-label="Areas of focus">
+    <div class="pill-row reveal" aria-label="Areas of focus">
       <span class="pill">Consumer &amp; retail strategy</span>
       <span class="pill">Quick-commerce</span>
       <span class="pill">Packaged food</span>
@@ -534,21 +953,154 @@
 
 <section id="contact">
   <div class="wrap contact">
-    <div class="kicker">Get in touch</div>
-    <h2>Contact</h2>
-    <p>Happy to talk consumer strategy, AI-native products, ventures, health &amp; wellness, or a game of squash.</p>
-    <div class="links">
-      <a href="mailto:sarthaksingh.iitd@gmail.com">sarthaksingh.iitd@gmail.com</a>
-      <a href="https://www.linkedin.com/in/sarthaksinghsomvanshi">LinkedIn</a>
-      <a href="https://github.com/singh-singularity">GitHub</a>
-      <a href="assets/Sarthak_Singh_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+    <div class="contact-box reveal">
+      <div class="kicker">Get in touch</div>
+      <h2>Contact</h2>
+      <p>Happy to talk consumer strategy, AI-native products, ventures, health &amp; wellness, or a game of squash.</p>
+      <div class="links">
+        <a href="mailto:sarthaksingh.iitd@gmail.com">sarthaksingh.iitd@gmail.com</a>
+        <a href="https://www.linkedin.com/in/sarthaksinghsomvanshi">LinkedIn</a>
+        <a href="https://github.com/singh-singularity">GitHub</a>
+        <a href="assets/Sarthak_Singh_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a>
+      </div>
     </div>
   </div>
 </section>
 
 <footer>
-  <div class="wrap">© 2026 Sarthak Singh</div>
+  <div class="wrap">
+    <span>© 2026 Sarthak Singh</span>
+    <a href="#top">Back to top ↑</a>
+  </div>
 </footer>
 
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo viewer">
+  <button class="lb-btn close" id="lbClose" type="button" aria-label="Close"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="lb-btn prev" id="lbPrev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="lb-btn next" id="lbNext" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+  <div class="box">
+    <img id="lbImg" src="" alt="">
+    <div class="cap" id="lbCap"></div>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Theme */
+  var root = document.documentElement;
+  var saved = null;
+  try { saved = localStorage.getItem('theme'); } catch(e){}
+  if (saved === 'dark' || saved === 'light') root.setAttribute('data-theme', saved);
+  else root.setAttribute('data-theme', window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+  var btn = document.getElementById('themeBtn');
+  if (btn) btn.addEventListener('click', function(){
+    var next = root.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem('theme', next); } catch(e){}
+  });
+
+  /* Scroll progress */
+  var bar = document.getElementById('progress');
+  function progress(){
+    var h = document.documentElement;
+    var max = h.scrollHeight - h.clientHeight;
+    bar.style.width = (max > 0 ? (h.scrollTop / max) * 100 : 0) + '%';
+  }
+  window.addEventListener('scroll', progress, {passive:true});
+  progress();
+
+  /* Reveal + chart bars */
+  var io = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      en.target.classList.add('in');
+      io.unobserve(en.target);
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -6% 0px'});
+  document.querySelectorAll('.reveal, .chart-panel').forEach(function(el){ io.observe(el); });
+
+  /* Work tabs */
+  var tabs = Array.prototype.slice.call(document.querySelectorAll('[role="tab"]'));
+  tabs.forEach(function(tab){
+    tab.addEventListener('click', function(){
+      tabs.forEach(function(t){
+        t.setAttribute('aria-selected', 'false');
+        var p = document.getElementById(t.getAttribute('aria-controls'));
+        if (p){ p.classList.remove('active'); p.hidden = true; }
+      });
+      tab.setAttribute('aria-selected', 'true');
+      var panel = document.getElementById(tab.getAttribute('aria-controls'));
+      if (panel){ panel.hidden = false; panel.classList.add('active'); }
+    });
+  });
+
+  /* Gallery filter */
+  var filterBtns = Array.prototype.slice.call(document.querySelectorAll('[data-filter]'));
+  var figures = Array.prototype.slice.call(document.querySelectorAll('#gallery figure'));
+  filterBtns.forEach(function(b){
+    b.addEventListener('click', function(){
+      var f = b.getAttribute('data-filter');
+      filterBtns.forEach(function(x){ x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+      figures.forEach(function(fig){
+        fig.classList.toggle('hide', !(f === 'all' || fig.getAttribute('data-cat') === f));
+      });
+    });
+  });
+
+  /* Lightbox */
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lbImg');
+  var lbCap = document.getElementById('lbCap');
+  var visible = [];
+  var idx = 0;
+  function show(i){
+    var list = figures.filter(function(f){ return !f.classList.contains('hide'); });
+    visible = list;
+    if (!visible.length) return;
+    idx = (i + visible.length) % visible.length;
+    var fig = visible[idx];
+    var img = fig.querySelector('img');
+    lbImg.src = img.getAttribute('src');
+    lbImg.alt = img.getAttribute('alt');
+    lbCap.textContent = fig.getAttribute('data-cap') || '';
+  }
+  figures.forEach(function(fig){
+    fig.addEventListener('click', function(){
+      show(figures.filter(function(f){ return !f.classList.contains('hide'); }).indexOf(fig));
+      lb.classList.add('open');
+      document.body.style.overflow = 'hidden';
+      document.getElementById('lbClose').focus();
+    });
+  });
+  function closeLb(){
+    lb.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  document.getElementById('lbClose').addEventListener('click', closeLb);
+  document.getElementById('lbPrev').addEventListener('click', function(){ show(idx - 1); });
+  document.getElementById('lbNext').addEventListener('click', function(){ show(idx + 1); });
+  lb.addEventListener('click', function(e){ if (e.target === lb) closeLb(); });
+  document.addEventListener('keydown', function(e){
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') closeLb();
+    if (e.key === 'ArrowLeft') show(idx - 1);
+    if (e.key === 'ArrowRight') show(idx + 1);
+  });
+
+  /* Scroll spy */
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll('nav.topnav .links a'));
+  var sections = navLinks.map(function(a){ return document.querySelector(a.getAttribute('href')); }).filter(Boolean);
+  var spy = new IntersectionObserver(function(entries){
+    entries.forEach(function(en){
+      if (!en.isIntersecting) return;
+      var id = '#' + en.target.id;
+      navLinks.forEach(function(a){ a.classList.toggle('active', a.getAttribute('href') === id); });
+    });
+  }, {rootMargin: '-40% 0px -55% 0px'});
+  sections.forEach(function(s){ spy.observe(s); });
+})();
+</script>
 </body>
 </html>
