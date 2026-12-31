@@ -4,9 +4,9 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Sarthak Singh</title>
-<meta name="description" content="Sarthak Singh. Associate Consultant at Strategy& (PwC). Published researcher, consumer growth projects, apps built, and a ranked squash player.">
+<meta name="description" content="Sarthak Singh. Strategy consultant with consumer and CPG clients. I play sports, build AI-native apps, and published research in chemical engineering.">
 <meta property="og:title" content="Sarthak Singh">
-<meta property="og:description" content="Published research, consumer growth, apps built, and squash.">
+<meta property="og:description" content="Strategy consultant, squash player, builder of AI-native products.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://singh-singularity.github.io/sarthaksingh-site/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23242B23'/%3E%3Ctext x='16' y='22' text-anchor='middle' font-family='Georgia,serif' font-size='18' fill='%23F7F5F0'%3ES%3C/text%3E%3C/svg%3E">
@@ -19,6 +19,7 @@
     --line:#DDD9CF;
     --link:#2C5A4A;
     --link-hover:#1E3D33;
+    --sans:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif;
   }
   *{box-sizing:border-box;}
   html{scroll-behavior:smooth;}
@@ -40,75 +41,75 @@
   header.site{padding:20px 0; border-bottom:1px solid var(--line);}
   header.site .wrap{display:flex; justify-content:space-between; align-items:baseline; gap:16px; flex-wrap:wrap;}
   .name{font-size:19px; font-weight:normal; margin:0; color:var(--ink); text-decoration:none;}
-  nav.top{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; display:flex; gap:16px; flex-wrap:wrap;}
+  nav.top{font-family:var(--sans); font-size:14px; display:flex; gap:16px; flex-wrap:wrap;}
   nav.top a{color:var(--muted); text-decoration:none;}
   nav.top a:hover{color:var(--ink); text-decoration:underline;}
 
   /* intro */
-  .intro{padding:64px 0 40px;}
+  .intro{padding:64px 0 44px;}
   .intro h1{font-size:44px; line-height:1.1; font-weight:normal; letter-spacing:-.01em; margin:0 0 18px;}
-  .intro .role{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; color:var(--muted); margin:0 0 22px;}
   .intro p{margin:0 0 14px; max-width:60ch;}
-  .intro .links{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; margin-top:24px; display:flex; gap:18px; flex-wrap:wrap;}
+
+  /* four top boxes */
+  .top4{display:grid; grid-template-columns:repeat(2,1fr); gap:14px; margin-top:28px;}
+  .top4 a{display:block; border:1px solid var(--line); padding:16px 18px; text-decoration:none; color:var(--ink);}
+  .top4 a:hover{border-color:var(--faint);}
+  .top4 .k{font-family:var(--sans); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); display:block; margin-bottom:6px;}
+  .top4 .t{font-size:19px; display:block; margin-bottom:4px;}
+  .top4 .d{font-family:var(--sans); font-size:14px; color:var(--muted); display:block; line-height:1.5;}
 
   /* sections */
   section{padding:44px 0; border-top:1px solid var(--line);}
-  .label{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin:0 0 6px;}
+  .label{font-family:var(--sans); font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--faint); margin:0 0 6px;}
   h2{font-size:27px; font-weight:normal; line-height:1.25; margin:0 0 14px;}
   h3{font-size:19px; font-weight:normal; line-height:1.35; margin:0 0 6px;}
   p{margin:0 0 12px;}
-  .sub{color:var(--muted); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px;}
+  .sub{color:var(--muted); font-family:var(--sans); font-size:15px;}
 
   /* simple lists */
   .plain{list-style:none; padding:0; margin:18px 0 0;}
   .plain li{padding:16px 0; border-bottom:1px dashed var(--line);}
   .plain li:last-child{border-bottom:none;}
-  .plain .meta{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:13.5px; color:var(--faint); margin:0 0 4px;}
-  .plain .body{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; color:var(--ink); margin:4px 0 0;}
-
-  /* facts */
-  .facts{display:grid; grid-template-columns:repeat(2,1fr); gap:12px 28px; margin:18px 0 0; padding:0; list-style:none;}
-  .facts b{display:block; font-size:22px; font-weight:normal;}
-  .facts span{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; color:var(--muted);}
+  .plain .meta{font-family:var(--sans); font-size:13.5px; color:var(--faint); margin:0 0 4px;}
+  .plain .body{font-family:var(--sans); font-size:15px; color:var(--ink); margin:4px 0 0;}
 
   /* roles */
   .role-item{padding:18px 0; border-bottom:1px dashed var(--line);}
   .role-item:last-child{border-bottom:none;}
-  .role-head{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; margin-bottom:6px;}
+  .role-item p{font-family:var(--sans); font-size:15px; max-width:none;}
+  .role-head{font-family:var(--sans); font-size:15px; margin-bottom:6px;}
   .role-head b{font-weight:600;}
   .role-head span{color:var(--faint);}
-  .role-item ul{margin:6px 0 0; padding-left:18px; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; color:var(--muted);}
+  .role-item ul{margin:6px 0 12px; padding-left:18px; font-family:var(--sans); font-size:15px; color:var(--muted);}
   .role-item li{margin:4px 0;}
-  .role-item li b{color:var(--ink); font-weight:600;}
 
   /* photos */
   .gallery{display:grid; grid-template-columns:repeat(3,1fr); gap:10px; margin-top:20px;}
   .gallery figure{margin:0; cursor:zoom-in;}
   .gallery img{display:block; width:100%; height:140px; object-fit:cover; border:1px solid var(--line);}
-  .gallery figcaption{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.4;}
+  .gallery figcaption{font-family:var(--sans); font-size:12.5px; color:var(--muted); margin-top:6px; line-height:1.4;}
   .lightbox{position:fixed; inset:0; z-index:50; display:none; background:rgba(20,22,20,.94); align-items:center; justify-content:center; padding:24px;}
   .lightbox.open{display:flex;}
   .lightbox .box{max-width:860px; width:100%;}
   .lightbox img{max-width:100%; max-height:76vh; display:block; margin:0 auto; border:1px solid rgba(255,255,255,.15);}
-  .lightbox .cap{color:#E8E6E0; text-align:center; margin:14px auto 0; font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:14px; max-width:70ch;}
+  .lightbox .cap{color:#E8E6E0; text-align:center; margin:14px auto 0; font-family:var(--sans); font-size:14px; max-width:70ch;}
   .lb-btn{position:absolute; top:50%; transform:translateY(-50%); width:42px; height:42px; border-radius:50%; border:1px solid rgba(255,255,255,.3); background:rgba(255,255,255,.08); color:#fff; font-size:20px; line-height:1; cursor:pointer; font-family:Georgia,serif;}
   .lb-btn:hover{background:rgba(255,255,255,.2);}
   .lb-btn.prev{left:16px;} .lb-btn.next{right:16px;} .lb-btn.close{top:16px; right:16px; transform:none;}
 
   /* contact */
   .contact p{max-width:58ch;}
-  .contact .links{font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; display:flex; gap:18px; flex-wrap:wrap; margin-top:16px;}
-  footer{padding:26px 0 50px; border-top:1px solid var(--line); font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:13.5px; color:var(--faint);}
+  .contact .links{font-family:var(--sans); font-size:15px; display:flex; gap:18px; flex-wrap:wrap; margin-top:16px;}
+  footer{padding:26px 0 50px; border-top:1px solid var(--line); font-family:var(--sans); font-size:13.5px; color:var(--faint);}
   footer .wrap{display:flex; justify-content:space-between; gap:12px; flex-wrap:wrap;}
 
   @media (max-width:560px){
     .intro h1{font-size:34px;}
-    .facts{grid-template-columns:1fr;}
+    .top4{grid-template-columns:1fr;}
     .gallery{grid-template-columns:repeat(2,1fr);}
     .gallery img{height:115px;}
   }
 </style>
-<noscript><style>.role-item{display:block;}</style></noscript>
 </head>
 <body>
 
@@ -116,11 +117,10 @@
   <div class="wrap">
     <a class="name" href="#top">Sarthak Singh</a>
     <nav class="top" aria-label="Main">
+      <a href="#work">Work</a>
+      <a href="#apps">AI work</a>
+      <a href="#squash">Sport</a>
       <a href="#research">Research</a>
-      <a href="#growth">Growth</a>
-      <a href="#apps">Apps</a>
-      <a href="#squash">Squash</a>
-      <a href="#work">Experience</a>
       <a href="#photos">Photos</a>
       <a href="#contact">Contact</a>
     </nav>
@@ -130,74 +130,119 @@
 <main id="top">
   <div class="wrap">
     <div class="intro">
-      <h1>Sarthak Singh</h1>
-      <p class="role">Associate Consultant, Strategy&amp; (PwC) · IIT Delhi · Mumbai</p>
-      <p>I work on consumer growth at Strategy&amp; (PwC). I also published research in chemical engineering, build apps end to end, and play squash.</p>
-      <p>This page shows the four things I spend most of my time on.</p>
-      <div class="links">
-        <a href="#research">Research</a>
-        <a href="#growth">Consumer growth</a>
-        <a href="#apps">Apps</a>
-        <a href="#squash">Squash</a>
+      <h1>Hi, I'm Sarthak.</h1>
+      <p>I'm a strategy consultant. Most of my experience is with consumer and CPG clients.</p>
+      <p>Outside work, I enjoy playing sports. I also build AI-native products, and I'm very curious about the startup space.</p>
+      <p>This page is a short look at what I spend time on.</p>
+
+      <div class="top4">
+        <a href="#work">
+          <span class="k">Experience</span>
+          <span class="t">Strategy consulting</span>
+          <span class="d">Associate Consultant at Strategy&amp; (PwC). Mostly consumer and CPG work.</span>
+        </a>
+        <a href="#apps">
+          <span class="k">AI work</span>
+          <span class="t">AI-native products</span>
+          <span class="d">I build apps end to end. Two are live today.</span>
+        </a>
+        <a href="#squash">
+          <span class="k">Sport</span>
+          <span class="t">MP #5 Ranked Squash player</span>
+          <span class="d">National-level squash, and Institute Squash Captain at IIT Delhi.</span>
+        </a>
+        <a href="#research">
+          <span class="k">Research</span>
+          <span class="t">Published research</span>
+          <span class="d">Sole-author paper in the International Journal of Gas Science.</span>
+        </a>
       </div>
     </div>
 
-    <section id="research">
-      <p class="label">Research</p>
-      <h2>Published research</h2>
-      <p>I studied Chemical Engineering at IIT Delhi. A research paper I wrote is published in the International Journal of Gas Science.</p>
-      <ul class="plain">
-        <li>
-          <p class="meta">International Journal of Gas Science · 2024–25 · Sole author</p>
-          <h3>Air-contaminant destruction using the Claus process</h3>
-          <p class="body">Sole-author research paper on air-contaminant destruction using the Claus process. Published while completing B.Tech and M.Tech in Chemical Engineering at IIT Delhi.</p>
-        </li>
-      </ul>
-    </section>
+    <section id="work">
+      <p class="label">Work</p>
+      <h2>Experience</h2>
+      <p>Client work and internships, most recent first.</p>
 
-    <section id="growth">
-      <p class="label">Consumer growth</p>
-      <h2>Growth projects with 3 consumer companies</h2>
-      <p>I have worked on growth projects with three consumer companies. These are the measured outcomes.</p>
-      <ul class="facts">
-        <li><b>$9.0M</b><span>annual revenue uplift, +17% YoY</span></li>
-        <li><b>$3.5M</b><span>alternate-channel growth, +28% YoY</span></li>
-        <li><b>$1.2M</b><span>saved through supply-chain work</span></li>
-        <li><b>120k+</b><span>quick-commerce SKUs tracked</span></li>
-      </ul>
+      <div class="role-item">
+        <div class="role-head"><b>Associate Consultant, Strategy&amp; (PwC)</b> <span>· Jul 2025 — Present</span></div>
+        <p>Consumer and CPG projects. I have worked across general trade, alternate channels, supply chain, quick-commerce and sales analytics. The numbers below are team results I contributed to, not my work alone.</p>
+        <ul>
+          <li>Worked with a team on a general trade programme that supported about $9M in annual revenue growth (+17% YoY).</li>
+          <li>Helped open alternate channels that added about $3.5M in yearly sales (+28% YoY).</li>
+          <li>Supported supply-chain work on forecasting and SKU rationalisation, with a team saving of about $1.2M.</li>
+          <li>Built a scraper to track 120k+ quick-commerce SKUs for competitor pricing.</li>
+          <li>Built automated KPI and MIS reporting for sales and supply chain.</li>
+        </ul>
+        <p>I also worked with a hospitality client on ideas to raise occupancy and F&amp;B sales, and on a plan to grow from 10 to 100 outlets.</p>
+      </div>
+
+      <div class="role-item">
+        <div class="role-head"><b>Founder's Office Intern, Venture Associate, BlueGreen Ventures</b> <span>· New Delhi · Mar — Jun 2025</span></div>
+        <ul>
+          <li>Supported a state venture investment tender, with government liaison and regulatory submissions.</li>
+          <li>Helped the team with pitch decks for sustainability deals.</li>
+          <li>Built an investment framework around impact, scalability and profitability.</li>
+        </ul>
+      </div>
+
+      <div class="role-item">
+        <div class="role-head"><b>Summer Consultant, Strategic Design, Nomura Research Institute</b> <span>· Gurgaon · May — Jul 2024</span></div>
+        <ul>
+          <li>Worked on market studies in urban planning, semiconductors and carbon compliance.</li>
+          <li>Studied India's chip manufacturing potential across 22 firms.</li>
+          <li>Helped quantify the cost risk to exporters from the EU carbon border tax (CBAM).</li>
+        </ul>
+      </div>
+
+      <div class="role-item">
+        <div class="role-head"><b>Founder's Office Intern, Impactverse</b> <span>· New Delhi · Jun — Jul 2023</span></div>
+        <ul>
+          <li>Helped with a fundraising round for an impact bond for rural enterprises.</li>
+          <li>Wrote a white paper on outcome measurement and outcome pricing.</li>
+        </ul>
+      </div>
+
+      <div class="role-item">
+        <div class="role-head"><b>Founder's Office Intern, Operations &amp; Strategy, CredFlow</b> <span>· New Delhi · Jun — Jul 2022</span></div>
+        <ul>
+          <li>Generated 130+ B2B leads and ran targeted SMS campaigns.</li>
+          <li>Helped start a webinar series and cut support ticket time.</li>
+        </ul>
+      </div>
     </section>
 
     <section id="apps">
-      <p class="label">Apps built</p>
-      <h2>Two apps built and live</h2>
-      <p>I learn new models and tools by shipping with them, not by reading about them.</p>
+      <p class="label">AI work</p>
+      <h2>Apps I built</h2>
+      <p>I build small products with AI tools and learn by shipping them.</p>
       <ul class="plain">
         <li>
           <p class="meta">Live</p>
           <h3>Thali Track</h3>
-          <p class="body">A daily nutrition tracker built for my parents and friends. Pick a typical Indian dish from a list, or snap a photo of the plate. A vision model identifies the dishes; the app then shows calories, protein, carbs, fat and fiber left for the day, with exercise credit and a goal-weight timeline.</p>
+          <p class="body">A daily nutrition tracker I built for my parents and friends. Pick an Indian dish from a list, or snap a photo of the plate. The app shows calories, protein, carbs, fat and fiber left for the day, with exercise credit and a goal-weight timeline.</p>
           <p class="body"><a href="./projects/health-tracker/">Open the tracker</a></p>
         </li>
         <li>
           <p class="meta">Live · Pune</p>
           <h3>Saathi</h3>
-          <p class="body">A gig marketplace for physical, in-person errands, from grocery runs to hospital admission and discharge paperwork. Built around three worker tiers (companion, coordinator, specialist), with the hospital-support line built as the beachhead for NRI children managing eldercare for parents back home. Eight everyday services are bookable in Pune today.</p>
+          <p class="body">A gig marketplace for in-person errands, from grocery runs to hospital admission and discharge paperwork. Eight everyday services are bookable in Pune today.</p>
         </li>
         <li>
           <p class="meta">Case study</p>
           <h3>Shelfproof</h3>
-          <p class="body">Quick-commerce retail-media audit. Built through to a working audit module, landing page, and first-customer outreach, then shelved once the market read as too saturated to defend.</p>
+          <p class="body">Quick-commerce retail-media audit. I built it to a working module and first-customer outreach, then set it aside once the market looked too saturated.</p>
         </li>
         <li>
           <p class="meta">Case study</p>
           <h3>Kasauti</h3>
-          <p class="body">Reference materials for food-testing labs. Built the business case, lab target list, and an ISO Guide 35 uncertainty-budget calculator, then set it aside to focus on health and wellness.</p>
+          <p class="body">Reference materials for food-testing labs. I built the business case, lab target list and an uncertainty-budget calculator, then set it aside to focus on health and wellness.</p>
         </li>
       </ul>
     </section>
 
     <section id="squash">
-      <p class="label">Squash</p>
+      <p class="label">Sport</p>
       <h2>MP #5 Ranked Squash player</h2>
       <p>I play squash at a national level, and I was Institute Squash Captain at IIT Delhi.</p>
       <ul class="plain">
@@ -207,19 +252,15 @@
         </li>
         <li>
           <h3>InterIIT squash gold</h3>
-          <p class="body">IIT Delhi's first InterIIT gold in squash. 2 gold and 1 silver across InterIIT and Sportech.</p>
+          <p class="body">IIT Delhi's first InterIIT gold in squash. Two golds and one silver across InterIIT and Sportech.</p>
         </li>
         <li>
           <h3>Institute Squash Captain</h3>
-          <p class="body">Raised the annual squash fund by 200% YoY from alumni ($10K). Best Team of the Year.</p>
+          <p class="body">Raised the annual squash fund by 200% YoY from alumni. Best Team of the Year.</p>
         </li>
         <li>
-          <h3>Institute's Best Sportsperson Scholarship</h3>
-          <p class="body">Sole recipient among 2,000 applicants. National-level player in 6+ tournaments.</p>
-        </li>
-        <li>
-          <h3>Sports Secretary, Karakoram House</h3>
-          <p class="body">Led a three-tier team to 18+ gold medals; doubled the hostel sports budget.</p>
+          <h3>Best Sportsperson Scholarship</h3>
+          <p class="body">Sole recipient among 2,000 applicants. Played 6+ national tournaments.</p>
         </li>
         <li>
           <h3>More sport</h3>
@@ -228,62 +269,17 @@
       </ul>
     </section>
 
-    <section id="work">
-      <p class="label">Experience</p>
-      <h2>Roles</h2>
-      <p>Client work, investing, and research.</p>
-
-      <div class="role-item">
-        <div class="role-head"><b>Associate Consultant, Strategy&amp; (PwC)</b> <span>· Jul 2025 — Present</span></div>
-        <p class="body" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; margin:4px 0 0;"><b>Consumer growth projects</b></p>
-        <ul>
-          <li><b>General trade:</b> steered go-to-market execution for a <b>$9M annual revenue uplift (+17% YoY)</b> through market prioritisation and incentives.</li>
-          <li><b>Alternate channels:</b> unlocked <b>$3.5M annual growth (+28% YoY)</b> by aligning new product development, SKU additions and regional roadmaps.</li>
-          <li><b>Supply chain:</b> led the S&amp;OP forum and SKU rationalisation, lifting forecast accuracy by 15% and saving <b>$1.2M</b> through a 12% fill-rate lift.</li>
-          <li><b>Quick-commerce:</b> built a web scraper for 120k+ SKUs to track competitor pricing; contributed to <b>$40K revenue</b> and a 9% ROAS uplift in one month.</li>
-          <li><b>Sales governance &amp; analytics:</b> raised salesman productivity by 30% with automated KPI tracking (geo-tagging, active calls, beat planning); automated MIS reporting across sales and supply chain.</li>
-        </ul>
-        <p class="body" style="font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif; font-size:15px; margin:10px 0 0;"><b>Hospitality growth</b></p>
-        <ul>
-          <li><b>Rental revenue:</b> built a corporate and events engine for a 10% lift in average occupancy, with a path to steady 15% yearly growth.</li>
-          <li><b>Food &amp; beverage:</b> identified day-parting, combos and targeted upselling programs for a 12% annual lift in sales value.</li>
-          <li><b>Growth plan:</b> built a 10-to-100 outlet expansion roadmap to <b>$12M ARR</b>, with target geographies and an operating model.</li>
-        </ul>
-      </div>
-
-      <div class="role-item">
-        <div class="role-head"><b>Founder's Office Intern, Venture Associate — Investments, BlueGreen Ventures</b> <span>· New Delhi · Mar — Jun 2025</span></div>
-        <ul>
-          <li>Piloted a state venture investment tender seeking <b>$2.5M</b> capital allocation, with government liaison and regulatory submissions.</li>
-          <li>Helped secure <b>$4.5M</b> in funds by crafting pitch decks for sustainability deals.</li>
-          <li>Built a climate-tech investment framework on impact, scalability and profitability.</li>
-        </ul>
-      </div>
-
-      <div class="role-item">
-        <div class="role-head"><b>Summer Consultant, Strategic Design, Nomura Research Institute</b> <span>· Gurgaon · May — Jul 2024</span></div>
-        <ul>
-          <li><b>Urban planning:</b> led a market expansion study for a Japanese firm's <b>$100M</b> electronics infra project.</li>
-          <li><b>Semiconductors:</b> assessed India's chip manufacturing potential across 22 firms, informing <b>$150M</b> foreign institutional investment.</li>
-          <li><b>Carbon compliance:</b> quantified a 25% profitability risk to exporters from the EU carbon border tax (CBAM), driving adoption of a carbon tracker.</li>
-        </ul>
-      </div>
-
-      <div class="role-item">
-        <div class="role-head"><b>Founder's Office Intern, Impactverse</b> <span>· New Delhi · Jun — Jul 2023</span></div>
-        <ul>
-          <li>Helped raise <b>$500K</b> from CSRs to design India's first Impact Bond for rural enterprises, with 40+ active rural investors.</li>
-          <li>Wrote a white paper on outcome measurement and outcome pricing.</li>
-        </ul>
-      </div>
-
-      <div class="role-item">
-        <div class="role-head"><b>Founder's Office Intern, Operations &amp; Strategy, CredFlow</b> <span>· New Delhi · Jun — Jul 2022</span></div>
-        <ul>
-          <li>Generated 130+ B2B leads at 30% lower cost per lead than Meta campaigns; launched targeted SMS campaigns and co-created a scouting tool.</li>
-          <li>Conceptualised a webinar series at $1.5k per session and cut 100+ support tickets by 40 days with no added spend.</li>
-        </ul>
-      </div>
+    <section id="research">
+      <p class="label">Research</p>
+      <h2>Published research</h2>
+      <p>I studied Chemical Engineering at IIT Delhi. A research paper I wrote is published in the International Journal of Gas Science.</p>
+      <ul class="plain">
+        <li>
+          <p class="meta">International Journal of Gas Science · 2024–25 · Sole author</p>
+          <h3>Air-contaminant destruction using the Claus process</h3>
+          <p class="body">Sole-author paper on air-contaminant destruction using the Claus process, written during my B.Tech and M.Tech at IIT Delhi.</p>
+        </li>
+      </ul>
     </section>
 
     <section id="photos">
@@ -335,28 +331,24 @@
           <p class="body">2025 · GPA 8.54 · Department Rank 4</p>
         </li>
         <li>
-          <h3>Published research, International Journal of Gas Science</h3>
-          <p class="body">2024–25 · Sole author, on air-contaminant destruction (Claus process)</p>
-        </li>
-        <li>
           <h3>National Defence Academy — AIR 113</h3>
-          <p class="body">Among 600,000 candidates · Indian Naval Scholarship awarded three times</p>
+          <p class="body">Among 600,000 candidates · Indian Naval Scholarship, three times</p>
         </li>
         <li>
           <h3>Scholarships and awards</h3>
-          <p class="body">MHRD scholarship (twice) · Outstanding contribution to the Chemical Engineering department · Pride of Karakoram, sole recipient (2024–25)</p>
+          <p class="body">MHRD scholarship (twice) · Pride of Karakoram, 2024–25</p>
         </li>
         <li>
           <h3>Beyond the lab</h3>
-          <p class="body">Mentored 1,250+ freshers · Top 5 finalist, Sustainable Industrial Design Challenge (400+ participants, IIT Bombay) · Volunteer teacher in rural Madhya Pradesh</p>
+          <p class="body">Mentored 1,250+ freshers · Top 5 finalist, Sustainable Industrial Design Challenge · Volunteer teacher in rural Madhya Pradesh</p>
         </li>
       </ul>
     </section>
 
     <section id="contact" class="contact">
       <p class="label">Contact</p>
-      <h2>Let's talk.</h2>
-      <p>Happy to talk consumer strategy, AI-native products, ventures, health and wellness, or a game of squash.</p>
+      <h2>Say hello</h2>
+      <p>Happy to talk consumer strategy, AI-native products, startups, health and wellness, or a game of squash.</p>
       <div class="links">
         <a href="mailto:sarthaksingh.iitd@gmail.com">Email</a>
         <a href="https://www.linkedin.com/in/sarthaksinghsomvanshi">LinkedIn</a>
